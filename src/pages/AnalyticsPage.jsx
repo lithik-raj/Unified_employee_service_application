@@ -21,7 +21,7 @@ const TICKET_TREND = [
 ];
 
 const TICKET_DIST = [
-  {name:'IT',value:45,color:'#00ffc8'},{name:'HR',value:28,color:'#00aaff'},
+  {name:'IT',value:45,color:'#2563eb'},{name:'HR',value:28,color:'#0f766e'},
   {name:'Finance',value:15,color:'#ff00aa'},{name:'Operations',value:12,color:'#ffaa00'},
 ];
 
@@ -39,8 +39,8 @@ export default function AnalyticsPage() {
 
   const MetricCard = ({ label, value, sub, color, trend }) => (
     <motion.div whileHover={{y:-3}} className="glass" style={{ padding:'22px',borderLeft:`3px solid ${color}` }}>
-      <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter',letterSpacing:'0.08em',textTransform:'uppercase',marginBottom:8 }}>{label}</div>
-      <div style={{ fontFamily:'Inter',fontSize:26,fontWeight:800,color }}>{value}</div>
+      <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter',letterSpacing:'0.08em',textTransform:'none',marginBottom:8 }}>{label}</div>
+      <div style={{ fontFamily:'Inter',fontSize:26,fontWeight: 500,color }}>{value}</div>
       <div style={{ fontSize:11,color:trend>0?'var(--ok)':'var(--danger)',marginTop:4,fontFamily:'Inter' }}>
         {trend>0?'↑':'↓'} {Math.abs(trend)}% vs last month — {sub}
       </div>
@@ -51,7 +51,7 @@ export default function AnalyticsPage() {
     <Sidebar>
       <div style={{ maxWidth:1400 }}>
         <div style={{ marginBottom:28 }}>
-          <div style={{ fontFamily:'Inter',fontSize:20,fontWeight:800,marginBottom:4 }}>ML ANALYTICS</div>
+          <div style={{ fontFamily:'Inter',fontSize:20,fontWeight: 500,marginBottom:4 }}>ML ANALYTICS</div>
           <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>
             AI-powered workforce intelligence · Random Forest burnout prediction · Isolation Forest anomaly detection
           </div>
@@ -68,7 +68,7 @@ export default function AnalyticsPage() {
         {/* Charts row 1 */}
         <div style={{ display:'grid',gridTemplateColumns:'2fr 1fr',gap:20,marginBottom:20 }}>
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} className="glass" style={{ padding:24 }}>
-            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:4 }}>TICKET VOLUME TREND (6 MONTHS)</div>
+            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:4 }}>TICKET VOLUME TREND (6 MONTHS)</div>
             <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter',marginBottom:16 }}>By department · ML-classified</div>
             <ResponsiveContainer width="100%" height={200}>
               <AreaChart data={TICKET_TREND}>
@@ -91,7 +91,7 @@ export default function AnalyticsPage() {
           </motion.div>
 
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.1}} className="glass" style={{ padding:24 }}>
-            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:4 }}>TICKET DISTRIBUTION</div>
+            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:4 }}>TICKET DISTRIBUTION</div>
             <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter',marginBottom:8 }}>NLP auto-classification</div>
             <ResponsiveContainer width="100%" height={160}>
               <PieChart>
@@ -116,14 +116,14 @@ export default function AnalyticsPage() {
         <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:20,marginBottom:20 }}>
           {/* Burnout */}
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.2}} className="glass" style={{ padding:24 }}>
-            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:4 }}>BURNOUT PREDICTION</div>
+            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:4 }}>BURNOUT PREDICTION</div>
             <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter',marginBottom:16 }}>Random Forest model · By department</div>
             <div style={{ display:'flex',flexDirection:'column',gap:10 }}>
               {BURNOUT_DATA.map((d,i)=>(
                 <div key={i}>
                   <div style={{ display:'flex',justifyContent:'space-between',marginBottom:5,fontSize:12,fontFamily:'Inter',color:'var(--t2)' }}>
                     <span>{d.dept}</span>
-                    <span style={{ color:d.risk>65?'var(--danger)':d.risk>45?'var(--warn)':'var(--ok)',fontWeight:700 }}>{d.risk}%</span>
+                    <span style={{ color:d.risk>65?'var(--danger)':d.risk>45?'var(--warn)':'var(--ok)',fontWeight: 500 }}>{d.risk}%</span>
                   </div>
                   <div style={{ height:6,borderRadius:3,background:'var(--bg2)',overflow:'hidden' }}>
                     <motion.div initial={{width:0}} animate={{width:`${d.risk}%`}} transition={{delay:0.3+i*0.1,duration:0.8}}
@@ -136,7 +136,7 @@ export default function AnalyticsPage() {
 
           {/* Skill Radar */}
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.25}} className="glass" style={{ padding:24 }}>
-            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:4 }}>WORKFORCE SKILL COVERAGE</div>
+            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:4 }}>WORKFORCE SKILL COVERAGE</div>
             <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter',marginBottom:8 }}>Company-wide proficiency levels</div>
             <ResponsiveContainer width="100%" height={200}>
               <RadarChart data={SKILL_DATA}>
@@ -150,12 +150,12 @@ export default function AnalyticsPage() {
 
         {/* Attrition Risk */}
         <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.35}} className="glass" style={{ padding:24 }}>
-          <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:4 }}>ATTRITION RISK ANALYSIS</div>
+          <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:4 }}>ATTRITION RISK ANALYSIS</div>
           <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter',marginBottom:20 }}>ML model: gradient boosting · Updated daily</div>
           <div style={{ display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:16 }}>
             {attritionRisk.map((r,i)=>(
               <div key={i} style={{ textAlign:'center',padding:'20px',background:'var(--bg2)',borderRadius:12,border:`1px solid ${r.color}30` }}>
-                <div style={{ fontFamily:'Inter',fontSize:32,fontWeight:900,color:r.color,marginBottom:4 }}>{r.value}%</div>
+                <div style={{ fontFamily:'Inter',fontSize:32,fontWeight: 500,color:r.color,marginBottom:4 }}>{r.value}%</div>
                 <div style={{ fontSize:12,color:'var(--t2)',fontFamily:'Inter',fontWeight:600 }}>{r.name}</div>
                 <div style={{ marginTop:10,height:4,borderRadius:2,background:'var(--bg3)',overflow:'hidden' }}>
                   <motion.div initial={{width:0}} animate={{width:`${r.value}%`}} transition={{delay:0.5+i*0.1,duration:0.8}}

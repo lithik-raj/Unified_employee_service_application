@@ -148,7 +148,7 @@ export default function FaceScanner({
         // Draw box
         const resized = fa.resizeResults(detection, displaySize);
         const box = resized.detection.box;
-        ctx.strokeStyle = 'var(--a, #00ffc8)';
+        ctx.strokeStyle = 'var(--a, #2563eb)';
         ctx.lineWidth = 2;
         ctx.strokeRect(box.x, box.y, box.width, box.height);
 
@@ -235,7 +235,7 @@ export default function FaceScanner({
       <div style={{
         position: 'relative', display: 'inline-block',
         borderRadius: 16, overflow: 'hidden',
-        border: `2px solid ${status === 'done' ? 'var(--ok, #00ff88)' : status === 'error' ? 'var(--danger, #ff4466)' : 'var(--a, #00ffc8)'}`,
+        border: `2px solid ${status === 'done' ? 'var(--ok, #00ff88)' : status === 'error' ? 'var(--danger, #ff4466)' : 'var(--a, #2563eb)'}`,
         boxShadow: `0 0 30px ${status === 'done' ? 'rgba(0,255,136,0.3)' : 'rgba(0,255,200,0.3)'}`,
       }}>
         <video ref={videoRef} autoPlay muted playsInline
@@ -247,7 +247,7 @@ export default function FaceScanner({
         {status === 'scanning' && (
           <div style={{
             position:'absolute', left:0, right:0, height:2,
-            background:'linear-gradient(90deg, transparent, var(--a, #00ffc8), transparent)',
+            background:'linear-gradient(90deg, transparent, var(--a, #2563eb), transparent)',
             animation:'scanLine 2.5s linear infinite', top:0
           }}/>
         )}

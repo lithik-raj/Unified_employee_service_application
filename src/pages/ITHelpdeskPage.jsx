@@ -79,7 +79,7 @@ export default function ITHelpdeskPage() {
       <div style={{ maxWidth:1100 }}>
         <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:28 }}>
           <div>
-            <div style={{ fontFamily:'Inter',fontSize:20,fontWeight:800,marginBottom:4 }}>IT HELPDESK</div>
+            <div style={{ fontFamily:'Inter',fontSize:20,fontWeight: 500,marginBottom:4 }}>IT HELPDESK</div>
             <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>AI-powered ticket management with auto-suggestions</div>
           </div>
           <button className="btn-primary" onClick={()=>setShowForm(true)} style={{ display:'flex',alignItems:'center',gap:8,fontSize:12 }}>
@@ -91,7 +91,7 @@ export default function ITHelpdeskPage() {
         <AnimatePresence>
           {showForm && (
             <motion.div initial={{opacity:0,y:-20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-20}} className="glass" style={{ padding:28,marginBottom:24 }}>
-              <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:20,display:'flex',alignItems:'center',gap:8 }}>
+              <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:20,display:'flex',alignItems:'center',gap:8 }}>
                 <Ticket size={14} color="var(--a)"/>NEW SUPPORT TICKET
               </div>
               <form onSubmit={submitTicket}>
@@ -130,7 +130,7 @@ export default function ITHelpdeskPage() {
                   <motion.div initial={{opacity:0}} animate={{opacity:1}} style={{ marginTop:16,padding:'14px 16px',background:'rgba(0,255,200,0.06)',border:'1px solid rgba(0,255,200,0.2)',borderRadius:10 }}>
                     <div style={{ display:'flex',alignItems:'center',gap:8,marginBottom:8 }}>
                       <Bot size={14} color="var(--a)"/>
-                      <span style={{ fontFamily:'Inter',fontSize:10,fontWeight:700,color:'var(--a)' }}>AI SUGGESTION</span>
+                      <span style={{ fontFamily:'Inter',fontSize:10,fontWeight: 500,color:'var(--a)' }}>AI SUGGESTION</span>
                     </div>
                     {loadingAI
                       ? <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>Analyzing issue...</div>
@@ -170,19 +170,19 @@ export default function ITHelpdeskPage() {
                 <div style={{ flex:1 }}>
                   <div style={{ display:'flex',alignItems:'center',gap:12,marginBottom:8 }}>
                     <span style={{ fontFamily:'Inter',fontSize:10,color:'var(--t3)' }}>{t._id}</span>
-                    <span style={{ fontSize:10,fontFamily:'Inter',fontWeight:700,padding:'2px 10px',borderRadius:20,background:`${prioColor(t.priority)}18`,color:prioColor(t.priority) }}>{t.priority}</span>
-                    <span style={{ fontSize:10,fontFamily:'Inter',fontWeight:700,padding:'2px 10px',borderRadius:20,background:'var(--card)',color:'var(--t3)' }}>{t.category}</span>
+                    <span style={{ fontSize:10,fontFamily:'Inter',fontWeight: 500,padding:'2px 10px',borderRadius:20,background:`${prioColor(t.priority)}18`,color:prioColor(t.priority) }}>{t.priority}</span>
+                    <span style={{ fontSize:10,fontFamily:'Inter',fontWeight: 500,padding:'2px 10px',borderRadius:20,background:'var(--card)',color:'var(--t3)' }}>{t.category}</span>
                   </div>
-                  <div style={{ fontFamily:'Inter',fontSize:15,fontWeight:700,color:'var(--t)',marginBottom:6 }}>{t.title}</div>
+                  <div style={{ fontFamily:'Inter',fontSize:15,fontWeight: 500,color:'var(--t)',marginBottom:6 }}>{t.title}</div>
                   {t.description && <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter',marginBottom:10 }}>{t.description}</div>}
                   {t.aiSuggestion && (
                     <div style={{ padding:'10px 14px',background:'rgba(0,255,200,0.05)',border:'1px solid rgba(0,255,200,0.15)',borderRadius:8,fontSize:12,color:'var(--t2)',fontFamily:'Inter',lineHeight:1.5 }}>
-                      <span style={{ color:'var(--a)',fontFamily:'Inter',fontWeight:700,fontSize:11 }}>AI: </span>{t.aiSuggestion}
+                      <span style={{ color:'var(--a)',fontFamily:'Inter',fontWeight: 500,fontSize:11 }}>AI: </span>{t.aiSuggestion}
                     </div>
                   )}
                 </div>
                 <div style={{ textAlign:'right',flexShrink:0 }}>
-                  <div style={{ padding:'4px 14px',borderRadius:20,background:`${statusColor(t.status)}18`,color:statusColor(t.status),fontSize:11,fontFamily:'Inter',fontWeight:700,marginBottom:8 }}>{t.status}</div>
+                  <div style={{ padding:'4px 14px',borderRadius:20,background:`${statusColor(t.status)}18`,color:statusColor(t.status),fontSize:11,fontFamily:'Inter',fontWeight: 500,marginBottom:8 }}>{t.status}</div>
                   <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter' }}>{t.createdAt}</div>
                 </div>
               </div>

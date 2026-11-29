@@ -63,8 +63,8 @@ export default function DashboardPage() {
       style={{ padding:'22px', cursor:onClick?'pointer':'default', borderLeft:`3px solid ${color}` }}>
       <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between' }}>
         <div>
-          <div style={{ fontSize:11, color:'var(--t3)', fontFamily:'Inter', letterSpacing:'0.08em', textTransform:'uppercase', marginBottom:8 }}>{label}</div>
-          <div style={{ fontFamily:'Inter', fontSize:28, fontWeight:800, color }}>{value}</div>
+          <div style={{ fontSize:11, color:'var(--t3)', fontFamily:'Inter', letterSpacing:'0.08em', textTransform:'none', marginBottom:8 }}>{label}</div>
+          <div style={{ fontFamily:'Inter', fontSize:28, fontWeight: 500, color }}>{value}</div>
           {sub && <div style={{ fontSize:11, color:'var(--t3)', marginTop:4, fontFamily:'Inter' }}>{sub}</div>}
         </div>
         <div style={{ width:40,height:40,borderRadius:10,background:`${color}18`,border:`1px solid ${color}40`,display:'flex',alignItems:'center',justifyContent:'center',color }}>{icon}</div>
@@ -78,7 +78,7 @@ export default function DashboardPage() {
         {/* Header */}
         <motion.div initial={{opacity:0,y:-20}} animate={{opacity:1,y:0}} style={{ marginBottom:28, display:'flex', alignItems:'center', justifyContent:'space-between' }}>
           <div>
-            <div style={{ fontFamily:'Inter',fontSize:22,fontWeight:800,color:'var(--t)',marginBottom:4 }}>
+            <div style={{ fontFamily:'Inter',fontSize:22,fontWeight: 500,color:'var(--t)',marginBottom:4 }}>
               {greeting}, <span style={{ color:'var(--a)' }}>{user?.name?.split(' ')[0]}</span> 
             </div>
             <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>
@@ -107,7 +107,7 @@ export default function DashboardPage() {
           <motion.div initial={{opacity:0}} animate={{opacity:1}} className="glass"
             style={{ padding:'14px 20px', marginBottom:20, borderLeft:'3px solid var(--a2)', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
             <div style={{ fontFamily:'Inter',fontSize:13,color:'var(--t2)' }}>
-              <span style={{ color:'var(--a2)',fontWeight:700 }}>Admin view active</span> — You have {stats.pendingApprovals} pending approvals and full analytics access
+              <span style={{ color:'var(--a2)',fontWeight: 500 }}>Admin view active</span> — You have {stats.pendingApprovals} pending approvals and full analytics access
             </div>
             <button className="btn-ghost" style={{ fontSize:12,padding:'6px 14px' }} onClick={()=>navigate('/admin')}>Admin Panel →</button>
           </motion.div>
@@ -126,7 +126,7 @@ export default function DashboardPage() {
           {/* Activity chart */}
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.1}} className="glass" style={{ padding:24, gridColumn:'1/3' }}>
             <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:20 }}>
-              <div style={{ fontFamily:'Inter',fontSize:13,fontWeight:700,color:'var(--t)' }}>WEEKLY ACTIVITY</div>
+              <div style={{ fontFamily:'Inter',fontSize:13,fontWeight: 500,color:'var(--t)' }}>WEEKLY ACTIVITY</div>
               <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter' }}>Tasks vs Tickets</div>
             </div>
             <ResponsiveContainer width="100%" height={180}>
@@ -154,7 +154,7 @@ export default function DashboardPage() {
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.2}} className="glass" style={{ padding:24 }}>
             <div style={{ display:'flex',alignItems:'center',gap:8,marginBottom:16 }}>
               <Bell size={14} color="var(--a)"/>
-              <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700 }}>ANNOUNCEMENTS</div>
+              <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500 }}>ANNOUNCEMENTS</div>
             </div>
             {announcements.length === 0 ? (
               <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter',textAlign:'center',padding:'20px 0' }}>No announcements</div>
@@ -178,7 +178,7 @@ export default function DashboardPage() {
             <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16 }}>
               <div style={{ display:'flex',alignItems:'center',gap:8 }}>
                 <Ticket size={14} color="var(--warn)"/>
-                <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700 }}>MY TICKETS</div>
+                <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500 }}>MY TICKETS</div>
               </div>
               <button onClick={()=>navigate('/it')} style={{ background:'transparent',border:'none',color:'var(--a)',cursor:'pointer',fontSize:11,fontFamily:'Inter',fontWeight:600 }}>
                 <Plus size={12} style={{ display:'inline' }}/> New
@@ -193,7 +193,7 @@ export default function DashboardPage() {
                 <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:4 }}>
                   <div style={{ fontFamily:'Inter',fontSize:10,color:'var(--t3)' }}>{t.id}</div>
                   <div style={{
-                    fontSize:10, fontFamily:'Inter', fontWeight:700, padding:'2px 8px', borderRadius:20,
+                    fontSize:10, fontFamily:'Inter', fontWeight: 500, padding:'2px 8px', borderRadius:20,
                     background: t.status==='Open'?'rgba(255,170,0,0.15)':t.status==='In Progress'?'rgba(0,170,255,0.15)':'rgba(0,255,136,0.15)',
                     color: t.status==='Open'?'var(--warn)':t.status==='In Progress'?'var(--a2)':'var(--ok)',
                   }}>{t.status}</div>
@@ -205,7 +205,7 @@ export default function DashboardPage() {
 
           {/* Quick Actions */}
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.35}} className="glass" style={{ padding:24 }}>
-            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:16 }}>QUICK ACTIONS</div>
+            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:16 }}>QUICK ACTIONS</div>
             {[
               { label:'Apply Leave', icon:'️', path:'/hr', color:'var(--ok)' },
               { label:'Raise IT Ticket', icon:'', path:'/it', color:'var(--warn)' },

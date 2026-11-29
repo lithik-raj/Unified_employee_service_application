@@ -57,8 +57,8 @@ export default function LoginPage() {
 
         {/* Logo */}
         <div style={{ textAlign:'center', marginBottom:32 }}>
-          <div style={{ width:56,height:56,borderRadius:16,background:'linear-gradient(135deg,var(--a),var(--a2))',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Inter',fontSize:24,fontWeight:900,color:'var(--bg)',margin:'0 auto 14px',boxShadow:'var(--glow)' }}>N</div>
-          <div style={{ fontFamily:'Inter',fontSize:18,fontWeight:800,color:'var(--a)',letterSpacing:'0.1em' }}>NEXUS AI</div>
+          <div style={{ width:56,height:56,borderRadius:16,background:'linear-gradient(135deg,var(--a),var(--a2))',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Inter',fontSize:24,fontWeight: 500,color:'var(--bg)',margin:'0 auto 14px',boxShadow:'var(--glow)' }}>N</div>
+          <div style={{ fontFamily:'Inter',fontSize:18,fontWeight: 500,color:'var(--a)',letterSpacing:'0' }}>NEXUS AI</div>
           <div style={{ fontSize:12,color:'var(--t3)',fontFamily:'Inter',marginTop:4 }}>Authenticate to enter the system</div>
         </div>
 

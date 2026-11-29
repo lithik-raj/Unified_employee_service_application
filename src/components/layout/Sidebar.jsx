@@ -46,22 +46,22 @@ export default function Sidebar({ children }) {
       position: 'fixed',
       left: 0, top: 0,
       zIndex: 100,
-      backdropFilter: 'blur(20px)',
+      
     }}>
       {/* Logo */}
       <div style={{ padding: '24px 16px 20px', display:'flex', alignItems:'center', gap:12, borderBottom:'1px solid var(--b)' }}>
         <div style={{
           width: 38, height: 38, borderRadius: 10,
-          background: 'linear-gradient(135deg, var(--a), var(--a2))',
+          background: 'var(--a)',
           display:'flex', alignItems:'center', justifyContent:'center',
-          fontSize: 18, fontWeight: 900, color: 'var(--bg)',
+          fontSize: 18, fontWeight: 500, color: 'var(--bg)',
           fontFamily: 'Inter', flexShrink: 0,
-          boxShadow: 'var(--glow)'
+          boxShadow: 'none'
         }}>N</div>
         {!collapsed && (
           <div>
-            <div style={{ fontFamily:'Inter', fontSize:14, fontWeight:800, color:'var(--a)', letterSpacing:'0.1em' }}>NEXUS</div>
-            <div style={{ fontSize:10, color:'var(--t3)', fontFamily:'Inter', letterSpacing:'0.15em' }}>WORKPLACE OS</div>
+            <div style={{ fontFamily:'Inter', fontSize:14, fontWeight: 500, color:'var(--a)', letterSpacing:'0' }}>NEXUS</div>
+            <div style={{ fontSize:10, color:'var(--t3)', fontFamily:'Inter', letterSpacing:'0' }}>Workplace Operations</div>
           </div>
         )}
       </div>
@@ -72,13 +72,13 @@ export default function Sidebar({ children }) {
           <div style={{ display:'flex', alignItems:'center', gap:10 }}>
             <div style={{
               width:36, height:36, borderRadius:'50%',
-              background:`linear-gradient(135deg, var(--a), var(--a2))`,
+              background:'var(--a)',
               display:'flex', alignItems:'center', justifyContent:'center',
-              fontSize:14, fontWeight:700, color:'var(--bg)', flexShrink:0
+              fontSize:14, fontWeight: 500, color:'var(--bg)', flexShrink:0
             }}>{user?.name?.[0]?.toUpperCase()}</div>
             <div style={{ overflow:'hidden' }}>
               <div style={{ fontSize:13, fontWeight:600, color:'var(--t)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{user?.name}</div>
-              <div style={{ fontSize:10, color:'var(--a)', fontFamily:'Inter', textTransform:'uppercase', letterSpacing:'0.1em' }}>{user?.role}</div>
+              <div style={{ fontSize:10, color:'var(--a)', fontFamily:'Inter', textTransform:'none', letterSpacing:'0' }}>{user?.role}</div>
             </div>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function Sidebar({ children }) {
 
         {(user?.role === 'admin' || user?.role === 'hr') && (
           <>
-            {!collapsed && <div style={{ fontSize:10, color:'var(--t3)', padding:'12px 14px 6px', letterSpacing:'0.1em', fontFamily:'Inter' }}>ADMIN</div>}
+            {!collapsed && <div style={{ fontSize:10, color:'var(--t3)', padding:'12px 14px 6px', letterSpacing:'0', fontFamily:'Inter' }}>ADMIN</div>}
             {adminItems.map(item => (
               <button key={item.path}
                 onClick={() => navigate(item.path)}
@@ -173,7 +173,7 @@ export default function Sidebar({ children }) {
         <div style={{
           height:60, background:'var(--bg2)', borderBottom:'1px solid var(--b)',
           display:'flex', alignItems:'center', justifyContent:'space-between',
-          padding:'0 24px', backdropFilter:'blur(20px)', position:'sticky', top:0, zIndex:50
+          padding:'0 24px',  position:'sticky', top:0, zIndex:50
         }}>
           <div style={{ fontFamily:'Inter', fontSize:13, color:'var(--t2)', letterSpacing:'0.08em' }}>
             {navItems.find(n=>n.path===location.pathname)?.label || 'NEXUS AI'}
@@ -187,7 +187,7 @@ export default function Sidebar({ children }) {
               width:32, height:32, borderRadius:'50%',
               background:'linear-gradient(135deg, var(--a), var(--a2))',
               display:'flex', alignItems:'center', justifyContent:'center',
-              fontSize:13, fontWeight:700, color:'var(--bg)', cursor:'pointer'
+              fontSize:13, fontWeight: 500, color:'var(--bg)', cursor:'pointer'
             }} onClick={()=>navigate('/profile')}>
               {user?.name?.[0]?.toUpperCase()}
             </div>

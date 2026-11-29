@@ -65,16 +65,16 @@ async function ruleBasedResponse(intent, message, userId) {
       return { reply: 'Let me open the Employee Directory where you can search by name, skill, or department.', action: 'Opening Directory', navigateTo: '/directory' };
     }
     case 'analytics':
-      return { reply: '📊 Opening the ML Analytics dashboard with burnout predictions, ticket trends, and workforce intelligence!', action: 'Opening Analytics', navigateTo: '/analytics' };
+      return { reply: 'Opening the ML Analytics dashboard with burnout predictions, ticket trends, and workforce intelligence!', action: 'Opening Analytics', navigateTo: '/analytics' };
     case 'payslip':
       return { reply: 'Your payslips are in the HR Portal under the Payslips tab. Opening it now...', action: 'Opening HR Portal', navigateTo: '/hr' };
     case 'burnout':
-      return { reply: '🧠 Our Random Forest ML model analyzes working hours, meetings, leave usage and ticket load to predict burnout risk. Check the Analytics page for your department\'s current risk levels.', action: 'View Burnout Analytics', navigateTo: '/analytics' };
+      return { reply: 'Our Random Forest ML model analyzes working hours, meetings, leave usage and ticket load to predict burnout risk. Check the Analytics page for your department\'s current risk levels.', action: 'View Burnout Analytics', navigateTo: '/analytics' };
     case 'emergency':
-      return { reply: '🚨 If this is an emergency, please use the **Emergency SOS button** on your Dashboard. It immediately notifies HR and Security. Stay safe!', action: 'Go to Dashboard', navigateTo: '/dashboard' };
+      return { reply: 'If this is an emergency, please use the **Emergency SOS button** on your Dashboard. It immediately notifies HR and Security. Stay safe!', action: 'Go to Dashboard', navigateTo: '/dashboard' };
     default:
       return {
-        reply: `I'm **NEXUS AI**, your workplace assistant! I can help you:\n\n• 🎫 **Create IT tickets** — "Raise ticket laptop slow"\n• 🏖️ **Apply for leave** — "Apply leave tomorrow"\n• 📊 **Check analytics** — "Show burnout report"\n• 👥 **Find employees** — "Find React developers"\n• 💰 **Payslips** — "Show my payslip"\n\nWhat do you need?`,
+        reply: `I'm **NEXUS AI**, your workplace assistant! I can help you:\n\n• **Create IT tickets** — "Raise ticket laptop slow"\n• **Apply for leave** — "Apply leave tomorrow"\n• **Check analytics** — "Show burnout report"\n• **Find employees** — "Find React developers"\n• **Payslips** — "Show my payslip"\n\nWhat do you need?`,
         action: null
       };
   }

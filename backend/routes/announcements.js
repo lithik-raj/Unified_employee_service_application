@@ -10,9 +10,9 @@ router.get('/', auth, async (req, res) => {
   } catch (err) {
     // Fallback demo data
     res.json([
-      { _id: '1', title: '🎉 Q4 All-Hands Meeting — Dec 15th, 3PM', content: 'Join us for the quarterly all-hands meeting. All teams must attend.', priority: 'Important', createdAt: new Date() },
-      { _id: '2', title: '🏖️ Holiday Schedule 2025 Posted', content: 'The 2025 holiday calendar is now available in the HR Portal.', priority: 'Normal', createdAt: new Date() },
-      { _id: '3', title: '🚀 NEXUS AI v2.0 Launched', content: 'New biometric login, voice commands, and ML analytics are now live!', priority: 'Urgent', createdAt: new Date() },
+      { _id: '1', title: 'Q4 All-Hands Meeting — Dec 15th, 3PM', content: 'Join us for the quarterly all-hands meeting. All teams must attend.', priority: 'Important', createdAt: new Date() },
+      { _id: '2', title: 'Holiday Schedule 2025 Posted', content: 'The 2025 holiday calendar is now available in the HR Portal.', priority: 'Normal', createdAt: new Date() },
+      { _id: '3', title: 'NEXUS AI v2.0 Launched', content: 'New biometric login, voice commands, and ML analytics are now live!', priority: 'Urgent', createdAt: new Date() },
     ]);
   }
 });

@@ -113,7 +113,7 @@ export default function FingerprintAuth({ mode = 'register', userId, onSuccess, 
     onSuccess?.({ id: 'demo-fingerprint-credential', type: 'public-key' });
   };
 
-  const pulseColor = status === 'done' ? '#00ff88' : status === 'error' ? '#ff4466' : status === 'scanning' ? '#00ffc8' : '#666';
+  const pulseColor = status === 'done' ? '#00ff88' : status === 'error' ? '#ff4466' : status === 'scanning' ? '#2563eb' : '#666';
 
   return (
     <div style={{ textAlign:'center', padding:'20px 0' }}>

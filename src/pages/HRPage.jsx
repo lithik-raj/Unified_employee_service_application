@@ -52,7 +52,7 @@ export default function HRPage() {
     <Sidebar>
       <div style={{ maxWidth:1100 }}>
         <div style={{ marginBottom:28 }}>
-          <div style={{ fontFamily:'Inter',fontSize:20,fontWeight:800,marginBottom:6 }}>HR PORTAL</div>
+          <div style={{ fontFamily:'Inter',fontSize:20,fontWeight: 500,marginBottom:6 }}>HR PORTAL</div>
           <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>Manage your leave, attendance, payroll and HR services</div>
         </div>
 
@@ -82,13 +82,13 @@ export default function HRPage() {
                   <motion.div key={i} whileHover={{y:-3}} className="glass"
                     style={{ padding:'22px',borderLeft:`3px solid ${c.color}` }}>
                     <div style={{ fontSize:24,marginBottom:10 }}>{c.icon}</div>
-                    <div style={{ fontFamily:'Inter',fontSize:24,fontWeight:800,color:c.color }}>{c.val}</div>
-                    <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter',letterSpacing:'0.08em',textTransform:'uppercase' }}>{c.label}</div>
+                    <div style={{ fontFamily:'Inter',fontSize:24,fontWeight: 500,color:c.color }}>{c.val}</div>
+                    <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter',letterSpacing:'0.08em',textTransform:'none' }}>{c.label}</div>
                   </motion.div>
                 ))}
               </div>
               <motion.div className="glass" style={{ padding:24 }}>
-                <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:16 }}>LEAVE POLICY</div>
+                <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:16 }}>LEAVE POLICY</div>
                 {[
                   'Annual leave: 12 days per year, up to 5 days can be carried forward',
                   'Sick leave: 8 days per year, medical certificate required for 3+ consecutive days',
@@ -114,7 +114,7 @@ export default function HRPage() {
 
               {showForm && (
                 <motion.div initial={{opacity:0,y:-10}} animate={{opacity:1,y:0}} className="glass" style={{ padding:24,marginBottom:20 }}>
-                  <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:16 }}>NEW LEAVE APPLICATION</div>
+                  <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:16 }}>NEW LEAVE APPLICATION</div>
                   <form onSubmit={submitLeave}>
                     <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:14 }}>
                       <div>
@@ -150,13 +150,13 @@ export default function HRPage() {
                     <div style={{ display:'flex',alignItems:'center',gap:16 }}>
                       <div style={{ fontSize:24 }}>{l.type?.includes('Sick')?'':l.type?.includes('Annual')?'️':l.type?.includes('Casual')?'':''}</div>
                       <div>
-                        <div style={{ fontFamily:'Inter',fontSize:14,fontWeight:700,color:'var(--t)',marginBottom:2 }}>{l.type}</div>
+                        <div style={{ fontFamily:'Inter',fontSize:14,fontWeight: 500,color:'var(--t)',marginBottom:2 }}>{l.type}</div>
                         <div style={{ fontSize:12,color:'var(--t3)',fontFamily:'Inter' }}>{l.startDate} → {l.endDate}</div>
                         <div style={{ fontSize:12,color:'var(--t2)',marginTop:2,fontFamily:'Inter' }}>{l.reason}</div>
                       </div>
                     </div>
                     <div style={{
-                      padding:'4px 12px',borderRadius:20,fontSize:11,fontFamily:'Inter',fontWeight:700,
+                      padding:'4px 12px',borderRadius:20,fontSize:11,fontFamily:'Inter',fontWeight: 500,
                       background:l.status==='Approved'?'rgba(0,255,136,0.15)':l.status==='Rejected'?'rgba(255,68,102,0.15)':'rgba(255,170,0,0.15)',
                       color:l.status==='Approved'?'var(--ok)':l.status==='Rejected'?'var(--danger)':'var(--warn)',
                     }}>{l.status==='Approved'?<CheckCircle size={10} style={{display:'inline',marginRight:4}}/>:l.status==='Rejected'?<XCircle size={10} style={{display:'inline',marginRight:4}}/>:<Clock size={10} style={{display:'inline',marginRight:4}}/>}{l.status}</div>
@@ -168,7 +168,7 @@ export default function HRPage() {
 
           {tab==='attendance' && (
             <motion.div key="at" initial={{opacity:0}} animate={{opacity:1}} className="glass" style={{ padding:24 }}>
-              <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:20 }}>ATTENDANCE RECORD — DECEMBER 2024</div>
+              <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:20 }}>ATTENDANCE RECORD — DECEMBER 2024</div>
               <div style={{ display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:8 }}>
                 {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>(
                   <div key={d} style={{ textAlign:'center',fontSize:11,color:'var(--t3)',fontFamily:'Inter',fontWeight:600,padding:'8px 0' }}>{d}</div>
@@ -201,7 +201,7 @@ export default function HRPage() {
                   <div style={{ display:'flex',alignItems:'center',gap:14 }}>
                     <FileText size={20} color="var(--a2)"/>
                     <div>
-                      <div style={{ fontFamily:'Inter',fontSize:14,fontWeight:700,color:'var(--t)' }}>Payslip — {m}</div>
+                      <div style={{ fontFamily:'Inter',fontSize:14,fontWeight: 500,color:'var(--t)' }}>Payslip — {m}</div>
                       <div style={{ fontSize:12,color:'var(--t3)' }}>Net Pay: ₹{(85000+i*1000).toLocaleString()}</div>
                     </div>
                   </div>

@@ -429,7 +429,7 @@ HTML_DASHBOARD = """<!DOCTYPE html>
   <title>NEXUS ML Inference Console</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-deep: #0f0f10;
@@ -445,7 +445,7 @@ HTML_DASHBOARD = """<!DOCTYPE html>
       --muted: #85858b;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "IBM Plex Sans", system-ui, sans-serif; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -456,7 +456,7 @@ HTML_DASHBOARD = """<!DOCTYPE html>
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+    .mono { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
     header {
       height: 60px;
       padding: 0 32px;
@@ -467,8 +467,7 @@ HTML_DASHBOARD = """<!DOCTYPE html>
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(15, 15, 16, 0.92);
-      backdrop-filter: blur(8px);
+      background: #0f0f10;
     }
     .logo {
       display: flex;
@@ -487,7 +486,7 @@ HTML_DASHBOARD = """<!DOCTYPE html>
       border: 1px solid var(--border);
       padding: 2px 8px;
       border-radius: 6px;
-      font-family: "JetBrains Mono", monospace;
+      font-family: "IBM Plex Mono", monospace;
       font-size: 12px;
     }
     .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--positive); }
@@ -569,7 +568,7 @@ HTML_DASHBOARD = """<!DOCTYPE html>
       color: var(--secondary);
     }
     .form-group label span {
-      font-family: "JetBrains Mono", monospace;
+      font-family: "IBM Plex Mono", monospace;
       font-variant-numeric: tabular-nums;
       color: var(--text);
     }
@@ -612,7 +611,7 @@ HTML_DASHBOARD = """<!DOCTYPE html>
       border: 1px solid var(--border);
       padding: 14px;
       border-radius: 8px;
-      font-family: "JetBrains Mono", monospace;
+      font-family: "IBM Plex Mono", monospace;
       font-variant-numeric: tabular-nums;
       font-size: 12px;
       color: var(--secondary);

@@ -30,7 +30,7 @@ router.post('/sos', auth, async (req, res) => {
       message: `EMERGENCY SOS triggered by ${user?.name} (${user?.department})`
     });
 
-    console.log(`🚨 SOS ALERT: ${user?.name} — ${user?.email} — ${new Date().toISOString()}`);
+    console.log(`SOS ALERT: ${user?.name} — ${user?.email} — ${new Date().toISOString()}`);
     res.json({ success: true, message: 'SOS alert sent to HR and Security teams', timestamp: new Date() });
   } catch (err) {
     res.status(500).json({ message: err.message });

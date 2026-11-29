@@ -33,7 +33,7 @@ export const useAuthStore = create(
             toast.error(err.response?.data?.message || 'Invalid credentials');
             return { success: false };
           }
-          // Seamless Demo Fallback when backend is unreachable
+          // Direct Demo Fallback when backend is unreachable
           const isAdmin = email.toLowerCase().includes('admin');
           const demoUser = {
             _id: 'demo-user-1',

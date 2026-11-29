@@ -81,7 +81,7 @@ export default function AICopilot({ embedded = false }) {
             <Bot size={16} color="var(--bg)"/>
           </div>
           <div>
-            <div style={{ fontFamily:'Inter', fontSize:12, fontWeight:700, color:'var(--a)' }}>NEXUS AI</div>
+            <div style={{ fontFamily:'Inter', fontSize:12, fontWeight: 500, color:'var(--a)' }}>NEXUS AI</div>
             <div style={{ display:'flex', alignItems:'center', gap:5, fontSize:10, color:'var(--t3)' }}>
               <div style={{ width:6, height:6, borderRadius:'50%', background:'var(--ok)', animation:'blink 2s ease infinite' }}/>
               Online · Powered by LLM
@@ -120,7 +120,7 @@ export default function AICopilot({ embedded = false }) {
               {m.content}
               {m.action && (
                 <div style={{ marginTop:8, padding:'6px 10px', background:'rgba(0,255,200,0.1)', borderRadius:8, fontSize:11, color:'var(--a)', fontFamily:'Inter', fontWeight:600 }}>
-                  ✓ Action: {m.action}
+                  Action: {m.action}
                 </div>
               )}
             </div>

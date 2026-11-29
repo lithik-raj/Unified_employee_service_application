@@ -3,6 +3,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 
 /* Graphite (default) */
+/* Graphite Dark */
 [data-theme="neon"]{
   color-scheme: dark;
   --bg:#141415;--bg2:#19191b;--bg3:#232325;
@@ -42,8 +43,8 @@
 /* Corporate Ink */
 [data-theme="corporate"]{
   color-scheme: dark;
-  --bg:#0f1219;--bg2:#161a24;--bg3:#1e2330;
-  --card:#161a24;--card-h:#1e2330;
+  --bg:#0f0f10;--bg2:#19191b;--bg3:#1e2330;
+  --card:#19191b;--card-h:#1e2330;
   --b:rgba(238,240,245,0.08);--bh:rgba(238,240,245,0.16);
   --a:#38bdf8;--a2:#60a5fa;--a3:#4cc38a;
   --t:#eef0f5;--t2:#a3a9b8;--t3:#7a8296;

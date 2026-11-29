@@ -54,7 +54,7 @@ export default function SignupPage() {
 
         {/* Header */}
         <div style={{ textAlign:'center', marginBottom:28 }}>
-          <div style={{ fontFamily:'Inter',fontSize:18,fontWeight:800,color:'var(--a)',letterSpacing:'0.1em' }}>CREATE ACCOUNT</div>
+          <div style={{ fontFamily:'Inter',fontSize:18,fontWeight: 500,color:'var(--a)',letterSpacing:'0' }}>CREATE ACCOUNT</div>
           <div style={{ fontSize:12,color:'var(--t3)',marginTop:4,fontFamily:'Inter' }}>Set up your NEXUS AI workplace identity</div>
         </div>
 
@@ -67,7 +67,7 @@ export default function SignupPage() {
                   width:32, height:32, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center',
                   background: i<step ? 'var(--ok)' : i===step ? 'linear-gradient(135deg,var(--a),var(--a2))' : 'var(--card)',
                   border: `2px solid ${i<=step ? 'transparent' : 'var(--b)'}`,
-                  color: i<=step ? 'var(--bg)' : 'var(--t3)', fontSize:12, fontWeight:700,
+                  color: i<=step ? 'var(--bg)' : 'var(--t3)', fontSize:12, fontWeight: 500,
                   boxShadow: i===step ? 'var(--glow)' : 'none', transition:'all 0.3s',
                 }}>
                   {i < step ? <Check size={14}/> : i+1}
@@ -140,7 +140,7 @@ export default function SignupPage() {
             <motion.div key="s1" initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-30}}>
               <div style={{ textAlign:'center',marginBottom:16 }}>
                 <div style={{ fontFamily:'Inter',fontSize:14,color:'var(--t2)',lineHeight:1.6 }}>
-                  We'll capture <span style={{ color:'var(--a)',fontWeight:700 }}>12 face embeddings</span> using TensorFlow facial recognition.<br/>
+                  We'll capture <span style={{ color:'var(--a)',fontWeight: 500 }}>12 face embeddings</span> using TensorFlow facial recognition.<br/>
                   Liveness detection active — please blink and move your head.
                 </div>
               </div>
@@ -156,7 +156,7 @@ export default function SignupPage() {
             <motion.div key="s2" initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-30}}>
               <div style={{ textAlign:'center',marginBottom:12 }}>
                 <div style={{ fontFamily:'Inter',fontSize:14,color:'var(--t2)',lineHeight:1.6 }}>
-                  Register your <span style={{ color:'var(--a)',fontWeight:700 }}>fingerprint</span> using WebAuthn / Touch ID / Windows Hello
+                  Register your <span style={{ color:'var(--a)',fontWeight: 500 }}>fingerprint</span> using WebAuthn / Touch ID / Windows Hello
                 </div>
               </div>
               <FingerprintAuth mode="register" userId={form.email} onSuccess={handleFingerprintSuccess}/>
@@ -173,10 +173,10 @@ export default function SignupPage() {
                 style={{ width:80,height:80,borderRadius:'50%',background:'rgba(0,255,136,0.15)',border:'2px solid var(--ok)',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 20px',boxShadow:'0 0 30px rgba(0,255,136,0.3)' }}>
                 <Check size={36} color="var(--ok)"/>
               </motion.div>
-              <div style={{ fontFamily:'Inter',fontSize:16,fontWeight:700,color:'var(--ok)',marginBottom:10 }}>IDENTITY REGISTERED</div>
+              <div style={{ fontFamily:'Inter',fontSize:16,fontWeight: 500,color:'var(--ok)',marginBottom:10 }}>IDENTITY REGISTERED</div>
               <div style={{ fontFamily:'Inter',fontSize:13,color:'var(--t2)',marginBottom:6 }}>
-                {!faceSkipped && '✓ Face recognition enrolled'}<br/>
-                {!fpSkipped && '✓ Fingerprint registered'}
+                {!faceSkipped && 'Face recognition enrolled'}<br/>
+                {!fpSkipped && 'Fingerprint registered'}
               </div>
               <div style={{ fontSize:13,color:'var(--t3)',marginBottom:24,fontFamily:'Inter' }}>Your biometric identity has been secured in the system</div>
               <button className="btn-primary" style={{ width:'100%',padding:'13px',fontSize:13 }} onClick={()=>navigate('/dashboard')}>

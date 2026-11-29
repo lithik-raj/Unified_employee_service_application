@@ -151,17 +151,17 @@ const ticketsData = [
 ];
 
 const announcementsData = [
-  { title: '🎉 Q4 All-Hands Meeting — December 15th', content: 'Join us for our quarterly all-hands meeting on Dec 15th at 3PM IST. CEO will share company vision for 2025. All teams must attend virtually or in person.', priority: 'Important' },
-  { title: '🏖️ 2025 Holiday Calendar Now Available', content: 'The 2025 holiday schedule has been published in the HR Portal. 15 public holidays plus 3 company holidays. Check the HR section for details.', priority: 'Normal' },
-  { title: '🚀 NEXUS AI Workplace OS v2.0 Live!', content: 'We have launched our new AI-powered workplace system with biometric login, voice commands, burnout prediction ML, and the AI Copilot assistant!', priority: 'Urgent' },
-  { title: '🔐 Security Reminder: Update Passwords', content: 'As part of our quarterly security audit, all employees must update their passwords by Dec 31st. Use the Profile page to update.', priority: 'Important' },
+  { title: 'Q4 All-Hands Meeting — December 15th', content: 'Join us for our quarterly all-hands meeting on Dec 15th at 3PM IST. CEO will share company vision for 2025. All teams must attend virtually or in person.', priority: 'Important' },
+  { title: '2025 Holiday Calendar Now Available', content: 'The 2025 holiday schedule has been published in the HR Portal. 15 public holidays plus 3 company holidays. Check the HR section for details.', priority: 'Normal' },
+  { title: 'NEXUS AI Workplace OS v2.0 Live!', content: 'We have launched our new AI-powered workplace system with biometric login, voice commands, burnout prediction ML, and the AI Copilot assistant!', priority: 'Urgent' },
+  { title: 'Security Reminder: Update Passwords', content: 'As part of our quarterly security audit, all employees must update their passwords by Dec 31st. Use the Profile page to update.', priority: 'Important' },
 ];
 
 async function seed() {
   try {
-    console.log('🌱 Connecting to MongoDB...');
+    console.log('Connecting to MongoDB...');
     await mongoose.connect(MONGO_URI);
-    console.log('✅ Connected');
+    console.log('Connected');
 
     // Load models
     const User = require('../models/User');
@@ -170,31 +170,31 @@ async function seed() {
 
     // Clear existing
     await Promise.all([User.deleteMany({}), Ticket.deleteMany({}), Announcement.deleteMany({})]);
-    console.log('🗑️  Cleared existing data');
+    console.log(' Cleared existing data');
 
     // Seed users
     const createdUsers = [];
     for (const u of usersData) {
       const user = await User.create(u);
       createdUsers.push(user);
-      console.log(`👤 Created: ${user.name} (${user.email})`);
+      console.log(`Created: ${user.name} (${user.email})`);
     }
 
     // Seed tickets
     for (let i = 0; i < ticketsData.length; i++) {
       const t = ticketsData[i];
       await Ticket.create({ ...t, createdBy: createdUsers[i % createdUsers.length]._id });
-      console.log(`🎫 Created ticket: ${t.title}`);
+      console.log(`Created ticket: ${t.title}`);
     }
 
     // Seed announcements
     for (const a of announcementsData) {
       await Announcement.create({ ...a, author: createdUsers[0]._id });
-      console.log(`📢 Created announcement: ${a.title}`);
+      console.log(`Created announcement: ${a.title}`);
     }
 
-    console.log('\n✅ Database seeded successfully!');
-    console.log('\n📋 Demo Login Credentials:');
+    console.log('\nDatabase seeded successfully!');
+    console.log('\nDemo Login Credentials:');
     console.log('┌─────────────────────────┬──────────────┬──────────────┐');
     console.log('│ Role                    │ Email        │ Password     │');
     console.log('├─────────────────────────┼──────────────┼──────────────┤');
@@ -206,7 +206,7 @@ async function seed() {
 
     await mongoose.disconnect();
   } catch (err) {
-    console.error('❌ Seed failed:', err.message);
+    console.error('Seed failed:', err.message);
     process.exit(1);
   }
 }

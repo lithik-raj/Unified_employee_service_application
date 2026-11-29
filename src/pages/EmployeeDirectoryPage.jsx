@@ -64,7 +64,7 @@ export default function EmployeeDirectoryPage() {
     <Sidebar>
       <div style={{ maxWidth:1300 }}>
         <div style={{ marginBottom:24 }}>
-          <div style={{ fontFamily:'Inter',fontSize:20,fontWeight:800,marginBottom:4 }}>EMPLOYEE DIRECTORY</div>
+          <div style={{ fontFamily:'Inter',fontSize:20,fontWeight: 500,marginBottom:4 }}>EMPLOYEE DIRECTORY</div>
           <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>
             AI-searchable workforce graph — {employees.length} employees
           </div>
@@ -114,7 +114,7 @@ export default function EmployeeDirectoryPage() {
                     width:52,height:52,borderRadius:'50%',
                     background:`linear-gradient(135deg,${DEPT_COLORS[emp.department]||'var(--a)'},var(--a2))`,
                     display:'flex',alignItems:'center',justifyContent:'center',
-                    fontSize:20,fontWeight:700,color:'var(--bg)',
+                    fontSize:20,fontWeight: 500,color:'var(--bg)',
                   }}>{emp.name[0]}</div>
                   <div style={{
                     position:'absolute',bottom:1,right:1,width:12,height:12,borderRadius:'50%',
@@ -122,7 +122,7 @@ export default function EmployeeDirectoryPage() {
                   }}/>
                 </div>
                 <div style={{ flex:1,overflow:'hidden' }}>
-                  <div style={{ fontFamily:'Inter',fontSize:15,fontWeight:700,color:'var(--t)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis' }}>{emp.name}</div>
+                  <div style={{ fontFamily:'Inter',fontSize:15,fontWeight: 500,color:'var(--t)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis' }}>{emp.name}</div>
                   <div style={{ fontSize:12,color:'var(--t3)',fontFamily:'Inter' }}>{emp.role}</div>
                   <div style={{ fontSize:11,color:DEPT_COLORS[emp.department]||'var(--a)',fontFamily:'Inter',fontWeight:600 }}>{emp.department}</div>
                 </div>
