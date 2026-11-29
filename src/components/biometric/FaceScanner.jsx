@@ -265,7 +265,7 @@ export default function FaceScanner({
           {status === 'done' ? <CheckCircle size={16} color="var(--ok)"/> :
            status === 'error' ? <XCircle size={16} color="var(--danger)"/> :
            <Camera size={16} color="var(--a)" style={{ animation: status==='scanning' ? 'blink 1.5s ease infinite' : 'none' }}/>}
-          <span style={{ fontFamily:'Rajdhani', fontSize:14, fontWeight:600,
+          <span style={{ fontFamily:'Inter', fontSize:14, fontWeight:600,
             color: status==='done' ? 'var(--ok)' : status==='error' ? 'var(--danger)' : 'var(--t)' }}>
             {message}
           </span>
@@ -276,7 +276,7 @@ export default function FaceScanner({
             <div style={{ background:'var(--card)', borderRadius:8, overflow:'hidden', height:6, margin:'8px 0' }}>
               <div style={{ width:`${progress}%`, height:'100%', background:'linear-gradient(90deg, var(--a), var(--a2))', transition:'width 0.3s', borderRadius:8 }}/>
             </div>
-            <div style={{ fontSize:12, color:'var(--t3)', fontFamily:'Rajdhani' }}>
+            <div style={{ fontSize:12, color:'var(--t3)', fontFamily:'Inter' }}>
               Liveness — Blinks: {livenessState.blinks}/1 · Head moves: {livenessState.headMovements}/2
             </div>
           </>
@@ -292,7 +292,7 @@ export default function FaceScanner({
           <div style={{ marginTop: 12 }}>
             <button type="button" onClick={handleQuickDemoScan} className="btn-ghost"
               style={{ fontSize: 12, padding: '7px 16px', borderRadius: 8, borderColor: 'var(--a)', color: 'var(--a)', cursor:'pointer' }}>
-              ⚡ Fast Biometric Scan (Instant)
+              Fast Biometric Scan (Instant)
             </button>
           </div>
         )}

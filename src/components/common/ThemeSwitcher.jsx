@@ -11,7 +11,7 @@ export default function ThemeSwitcher() {
         width:'100%', display:'flex', alignItems:'center', gap:10,
         padding:'10px 14px', borderRadius:10, border:'1px solid var(--b)',
         background:'var(--card)', color:'var(--t2)', cursor:'pointer',
-        fontFamily:'Rajdhani', fontSize:13, fontWeight:600,
+        fontFamily:'Inter', fontSize:13, fontWeight:600,
       }}>
         <span>{THEMES.find(t=>t.id===theme)?.icon}</span>
         <span>{THEMES.find(t=>t.id===theme)?.name}</span>
@@ -31,7 +31,7 @@ export default function ThemeSwitcher() {
                 padding:'10px 14px', border:'none', cursor:'pointer',
                 background: theme===t.id ? 'var(--card-h)' : 'transparent',
                 color: theme===t.id ? 'var(--a)' : 'var(--t2)',
-                fontFamily:'Rajdhani', fontSize:13, fontWeight:600,
+                fontFamily:'Inter', fontSize:13, fontWeight:600,
                 borderLeft: theme===t.id ? '3px solid var(--a)' : '3px solid transparent',
                 transition:'all 0.2s'
               }}>

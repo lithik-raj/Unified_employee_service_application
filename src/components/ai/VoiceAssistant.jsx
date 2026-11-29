@@ -56,11 +56,11 @@ export default function VoiceAssistant() {
       const matched = COMMANDS.find(cmd => cmd.patterns.some(p => text.includes(p)));
       if (matched) {
         speak(matched.response);
-        toast.success(`🎙️ "${matched.response}"`);
+        toast.success(`"${matched.response}"`);
         matched.action(navigate);
       } else {
         speak("I didn't understand that. Try saying open dashboard or open HR portal.");
-        toast(`🎙️ Command: "${text}"`, { icon: '🤔' });
+        toast(`Command: "${text}"`, { icon: '' });
       }
       setProcessing(false);
       setTranscript('');
@@ -89,7 +89,7 @@ export default function VoiceAssistant() {
         color: listening ? 'var(--bg)' : 'var(--t2)',
         padding:'7px 10px', borderRadius:8, cursor:'pointer',
         display:'flex', alignItems:'center', gap:6, fontSize:12,
-        fontFamily:'Rajdhani', fontWeight:600,
+        fontFamily:'Inter', fontWeight:600,
         boxShadow: listening ? 'var(--glow)' : 'none',
         animation: listening ? 'pulse 1.5s ease infinite' : 'none',
         transition: 'all 0.2s',
@@ -107,7 +107,7 @@ export default function VoiceAssistant() {
           fontFamily:'Inter', fontSize:12, color:'var(--t2)',
           whiteSpace:'nowrap', zIndex:100
         }}>
-          🎙️ {transcript}
+          {transcript}
         </div>
       )}
     </div>

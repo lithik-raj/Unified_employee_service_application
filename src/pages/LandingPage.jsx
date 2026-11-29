@@ -60,10 +60,10 @@ export default function LandingPage() {
       {/* Nav */}
       <nav style={{ position:'relative', zIndex:10, display:'flex', alignItems:'center', justifyContent:'space-between', padding:'20px 48px', borderBottom:'1px solid var(--b)', backdropFilter:'blur(20px)' }}>
         <div style={{ display:'flex', alignItems:'center', gap:12 }}>
-          <div style={{ width:40,height:40,borderRadius:12,background:'linear-gradient(135deg,#00ffc8,#00aaff)',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Orbitron',fontSize:18,fontWeight:900,color:'#020408',boxShadow:'0 0 20px rgba(0,255,200,0.4)' }}>N</div>
+          <div style={{ width:40,height:40,borderRadius:12,background:'linear-gradient(135deg,#00ffc8,#00aaff)',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Inter',fontSize:18,fontWeight:900,color:'#020408',boxShadow:'0 0 20px rgba(0,255,200,0.4)' }}>N</div>
           <div>
-            <div style={{ fontFamily:'Orbitron',fontSize:16,fontWeight:800,color:'#00ffc8',letterSpacing:'0.12em' }}>NEXUS AI</div>
-            <div style={{ fontSize:9,color:'rgba(200,255,240,0.5)',fontFamily:'Rajdhani',letterSpacing:'0.2em' }}>WORKPLACE OS</div>
+            <div style={{ fontFamily:'Inter',fontSize:16,fontWeight:800,color:'#00ffc8',letterSpacing:'0.12em' }}>NEXUS AI</div>
+            <div style={{ fontSize:9,color:'rgba(200,255,240,0.5)',fontFamily:'Inter',letterSpacing:'0.2em' }}>WORKPLACE OS</div>
           </div>
         </div>
         <div style={{ display:'flex', gap:12 }}>
@@ -75,11 +75,11 @@ export default function LandingPage() {
       {/* Hero */}
       <div style={{ position:'relative', zIndex:5, maxWidth:1200, margin:'0 auto', padding:'80px 48px 60px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:40 }}>
         <motion.div initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:0.8}} style={{maxWidth:580}}>
-          <div style={{ display:'inline-flex',alignItems:'center',gap:8,padding:'6px 14px',borderRadius:20,background:'rgba(0,255,200,0.1)',border:'1px solid rgba(0,255,200,0.25)',fontSize:11,fontFamily:'Rajdhani',fontWeight:600,letterSpacing:'0.1em',color:'#00ffc8',marginBottom:24 }}>
+          <div style={{ display:'inline-flex',alignItems:'center',gap:8,padding:'6px 14px',borderRadius:20,background:'rgba(0,255,200,0.1)',border:'1px solid rgba(0,255,200,0.25)',fontSize:11,fontFamily:'Inter',fontWeight:600,letterSpacing:'0.1em',color:'#00ffc8',marginBottom:24 }}>
             <div style={{ width:6,height:6,borderRadius:'50%',background:'#00ffc8',animation:'blink 1.5s ease infinite' }}/>
             NEXT-GENERATION AI WORKPLACE PLATFORM
           </div>
-          <h1 style={{ fontFamily:'Orbitron',fontSize:'clamp(32px,4vw,52px)',fontWeight:900,lineHeight:1.15,marginBottom:20 }}>
+          <h1 style={{ fontFamily:'Inter',fontSize:'clamp(32px,4vw,52px)',fontWeight:900,lineHeight:1.15,marginBottom:20 }}>
             The Future of<br/>
             <span style={{ background:'linear-gradient(135deg,#00ffc8,#00aaff)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent' }}>Enterprise</span><br/>
             Intelligence
@@ -98,7 +98,7 @@ export default function LandingPage() {
 
           {/* Demo creds */}
           <div style={{ padding:'16px 20px', background:'rgba(0,255,200,0.06)', border:'1px solid rgba(0,255,200,0.2)', borderRadius:12, fontFamily:'Inter', fontSize:13 }}>
-            <div style={{ fontFamily:'Orbitron',fontSize:10,color:'#00ffc8',letterSpacing:'0.1em',marginBottom:10 }}>🎯 DEMO CREDENTIALS</div>
+            <div style={{ fontFamily:'Inter',fontSize:10,color:'#00ffc8',letterSpacing:'0.1em',marginBottom:10 }}>DEMO CREDENTIALS</div>
             <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:'6px 20px',color:'rgba(200,255,240,0.7)' }}>
               <div><strong style={{color:'#00ffc8'}}>Admin:</strong> admin@nexus.ai</div>
               <div><strong style={{color:'#00ffc8'}}>Pass:</strong> Admin@123</div>
@@ -111,17 +111,17 @@ export default function LandingPage() {
         {/* Right visual */}
         <motion.div initial={{opacity:0,x:40}} animate={{opacity:1,x:0}} transition={{duration:0.8,delay:0.3}} style={{ display:'flex',flexDirection:'column',gap:12,minWidth:280 }}>
           {[
-            { val:'99.7%', label:'Face Recognition Accuracy', icon:'👁️' },
-            { val:'< 0.8s', label:'Biometric Auth Speed', icon:'⚡' },
-            { val:'5 Layers', label:'Security Depth', icon:'🛡️' },
-            { val:'Real ML', label:'TensorFlow + DeepFace', icon:'🧠' },
+            { val:'99.7%', label:'Face Recognition Accuracy', icon:'️' },
+            { val:'< 0.8s', label:'Biometric Auth Speed', icon:'' },
+            { val:'5 Layers', label:'Security Depth', icon:'️' },
+            { val:'Real ML', label:'TensorFlow + DeepFace', icon:'' },
           ].map((s,i)=>(
             <motion.div key={i} initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} transition={{delay:0.5+i*0.1}}
               className="glass" style={{padding:'16px 20px',display:'flex',alignItems:'center',gap:14}}>
               <span style={{fontSize:24}}>{s.icon}</span>
               <div>
-                <div style={{fontFamily:'Orbitron',fontSize:18,fontWeight:800,color:'#00ffc8'}}>{s.val}</div>
-                <div style={{fontSize:11,color:'rgba(200,255,240,0.55)',fontFamily:'Rajdhani'}}>{s.label}</div>
+                <div style={{fontFamily:'Inter',fontSize:18,fontWeight:800,color:'#00ffc8'}}>{s.val}</div>
+                <div style={{fontSize:11,color:'rgba(200,255,240,0.55)',fontFamily:'Inter'}}>{s.label}</div>
               </div>
             </motion.div>
           ))}
@@ -130,7 +130,7 @@ export default function LandingPage() {
 
       {/* Features */}
       <div style={{ position:'relative',zIndex:5,maxWidth:1200,margin:'0 auto',padding:'40px 48px 80px' }}>
-        <h2 style={{ fontFamily:'Orbitron',fontSize:24,fontWeight:800,textAlign:'center',marginBottom:40,color:'rgba(200,255,240,0.9)' }}>
+        <h2 style={{ fontFamily:'Inter',fontSize:24,fontWeight:800,textAlign:'center',marginBottom:40,color:'rgba(200,255,240,0.9)' }}>
           Enterprise Intelligence Platform
         </h2>
         <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:20 }}>
@@ -138,14 +138,14 @@ export default function LandingPage() {
             <motion.div key={i} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} transition={{delay:i*0.08}} viewport={{once:true}}
               className="glass" style={{padding:'24px'}}>
               <div style={{ width:44,height:44,borderRadius:12,background:'rgba(0,255,200,0.1)',border:'1px solid rgba(0,255,200,0.2)',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:16,color:'#00ffc8' }}>{f.icon}</div>
-              <div style={{ fontFamily:'Orbitron',fontSize:13,fontWeight:700,marginBottom:8,color:'rgba(200,255,240,0.9)' }}>{f.title}</div>
+              <div style={{ fontFamily:'Inter',fontSize:13,fontWeight:700,marginBottom:8,color:'rgba(200,255,240,0.9)' }}>{f.title}</div>
               <div style={{ fontSize:13,lineHeight:1.6,color:'rgba(200,255,240,0.55)',fontFamily:'Inter' }}>{f.desc}</div>
             </motion.div>
           ))}
         </div>
       </div>
 
-      <div style={{ textAlign:'center',padding:'20px',borderTop:'1px solid rgba(0,255,200,0.1)',color:'rgba(200,255,240,0.3)',fontSize:12,fontFamily:'Rajdhani',position:'relative',zIndex:5 }}>
+      <div style={{ textAlign:'center',padding:'20px',borderTop:'1px solid rgba(0,255,200,0.1)',color:'rgba(200,255,240,0.3)',fontSize:12,fontFamily:'Inter',position:'relative',zIndex:5 }}>
         NEXUS AI Workplace OS · Built with React + Node.js + Python ML + MongoDB
       </div>
     </div>

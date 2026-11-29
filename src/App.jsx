@@ -35,7 +35,7 @@ export default function App() {
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <Router>
         <Toaster position="top-right" toastOptions={{
-          style: { background:'var(--bg2)', color:'var(--t)', border:'1px solid var(--b)', fontFamily:'Rajdhani,sans-serif', fontSize:'14px' }
+          style: { background:'var(--bg2)', color:'var(--t)', border:'1px solid var(--b)', fontFamily:'Inter,sans-serif', fontSize:'14px' }
         }}/>
         <Routes>
           <Route path="/" element={<LandingPage />} />

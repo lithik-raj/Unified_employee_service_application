@@ -52,8 +52,8 @@ export default function HRPage() {
     <Sidebar>
       <div style={{ maxWidth:1100 }}>
         <div style={{ marginBottom:28 }}>
-          <div style={{ fontFamily:'Orbitron',fontSize:20,fontWeight:800,marginBottom:6 }}>HR PORTAL</div>
-          <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Rajdhani' }}>Manage your leave, attendance, payroll and HR services</div>
+          <div style={{ fontFamily:'Inter',fontSize:20,fontWeight:800,marginBottom:6 }}>HR PORTAL</div>
+          <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>Manage your leave, attendance, payroll and HR services</div>
         </div>
 
         {/* Tabs */}
@@ -63,7 +63,7 @@ export default function HRPage() {
               padding:'8px 20px',borderRadius:9,border:'none',cursor:'pointer',
               background:tab===t?'linear-gradient(135deg,var(--a),var(--a2))':'transparent',
               color:tab===t?'var(--bg)':'var(--t3)',
-              fontFamily:'Rajdhani',fontSize:13,fontWeight:600,
+              fontFamily:'Inter',fontSize:13,fontWeight:600,
               textTransform:'capitalize',transition:'all 0.2s'
             }}>{t}</button>
           ))}
@@ -74,21 +74,21 @@ export default function HRPage() {
             <motion.div key="ov" initial={{opacity:0}} animate={{opacity:1}}>
               <div style={{ display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:16,marginBottom:24 }}>
                 {[
-                  { label:'Annual Leave', val:`${leaveBalance.annual} days`, color:'var(--ok)', icon:'🏖️' },
-                  { label:'Sick Leave', val:`${leaveBalance.sick} days`, color:'var(--a2)', icon:'🏥' },
-                  { label:'Casual Leave', val:`${leaveBalance.casual} days`, color:'var(--warn)', icon:'☕' },
-                  { label:'Total Balance', val:`${leaveBalance.remaining} days`, color:'var(--a)', icon:'📅' },
+                  { label:'Annual Leave', val:`${leaveBalance.annual} days`, color:'var(--ok)', icon:'️' },
+                  { label:'Sick Leave', val:`${leaveBalance.sick} days`, color:'var(--a2)', icon:'' },
+                  { label:'Casual Leave', val:`${leaveBalance.casual} days`, color:'var(--warn)', icon:'' },
+                  { label:'Total Balance', val:`${leaveBalance.remaining} days`, color:'var(--a)', icon:'' },
                 ].map((c,i)=>(
                   <motion.div key={i} whileHover={{y:-3}} className="glass"
                     style={{ padding:'22px',borderLeft:`3px solid ${c.color}` }}>
                     <div style={{ fontSize:24,marginBottom:10 }}>{c.icon}</div>
-                    <div style={{ fontFamily:'Orbitron',fontSize:24,fontWeight:800,color:c.color }}>{c.val}</div>
-                    <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Rajdhani',letterSpacing:'0.08em',textTransform:'uppercase' }}>{c.label}</div>
+                    <div style={{ fontFamily:'Inter',fontSize:24,fontWeight:800,color:c.color }}>{c.val}</div>
+                    <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter',letterSpacing:'0.08em',textTransform:'uppercase' }}>{c.label}</div>
                   </motion.div>
                 ))}
               </div>
               <motion.div className="glass" style={{ padding:24 }}>
-                <div style={{ fontFamily:'Orbitron',fontSize:12,fontWeight:700,marginBottom:16 }}>LEAVE POLICY</div>
+                <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:16 }}>LEAVE POLICY</div>
                 {[
                   'Annual leave: 12 days per year, up to 5 days can be carried forward',
                   'Sick leave: 8 days per year, medical certificate required for 3+ consecutive days',
@@ -114,7 +114,7 @@ export default function HRPage() {
 
               {showForm && (
                 <motion.div initial={{opacity:0,y:-10}} animate={{opacity:1,y:0}} className="glass" style={{ padding:24,marginBottom:20 }}>
-                  <div style={{ fontFamily:'Orbitron',fontSize:12,fontWeight:700,marginBottom:16 }}>NEW LEAVE APPLICATION</div>
+                  <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:16 }}>NEW LEAVE APPLICATION</div>
                   <form onSubmit={submitLeave}>
                     <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:14 }}>
                       <div>
@@ -148,15 +148,15 @@ export default function HRPage() {
                 {leaves.map((l,i)=>(
                   <motion.div key={l._id} initial={{opacity:0,x:-20}} animate={{opacity:1,x:0}} transition={{delay:i*0.05}} className="glass" style={{ padding:'16px 20px',display:'flex',alignItems:'center',justifyContent:'space-between' }}>
                     <div style={{ display:'flex',alignItems:'center',gap:16 }}>
-                      <div style={{ fontSize:24 }}>{l.type?.includes('Sick')?'🏥':l.type?.includes('Annual')?'🏖️':l.type?.includes('Casual')?'☕':'📅'}</div>
+                      <div style={{ fontSize:24 }}>{l.type?.includes('Sick')?'':l.type?.includes('Annual')?'️':l.type?.includes('Casual')?'':''}</div>
                       <div>
-                        <div style={{ fontFamily:'Rajdhani',fontSize:14,fontWeight:700,color:'var(--t)',marginBottom:2 }}>{l.type}</div>
+                        <div style={{ fontFamily:'Inter',fontSize:14,fontWeight:700,color:'var(--t)',marginBottom:2 }}>{l.type}</div>
                         <div style={{ fontSize:12,color:'var(--t3)',fontFamily:'Inter' }}>{l.startDate} → {l.endDate}</div>
                         <div style={{ fontSize:12,color:'var(--t2)',marginTop:2,fontFamily:'Inter' }}>{l.reason}</div>
                       </div>
                     </div>
                     <div style={{
-                      padding:'4px 12px',borderRadius:20,fontSize:11,fontFamily:'Rajdhani',fontWeight:700,
+                      padding:'4px 12px',borderRadius:20,fontSize:11,fontFamily:'Inter',fontWeight:700,
                       background:l.status==='Approved'?'rgba(0,255,136,0.15)':l.status==='Rejected'?'rgba(255,68,102,0.15)':'rgba(255,170,0,0.15)',
                       color:l.status==='Approved'?'var(--ok)':l.status==='Rejected'?'var(--danger)':'var(--warn)',
                     }}>{l.status==='Approved'?<CheckCircle size={10} style={{display:'inline',marginRight:4}}/>:l.status==='Rejected'?<XCircle size={10} style={{display:'inline',marginRight:4}}/>:<Clock size={10} style={{display:'inline',marginRight:4}}/>}{l.status}</div>
@@ -168,17 +168,17 @@ export default function HRPage() {
 
           {tab==='attendance' && (
             <motion.div key="at" initial={{opacity:0}} animate={{opacity:1}} className="glass" style={{ padding:24 }}>
-              <div style={{ fontFamily:'Orbitron',fontSize:12,fontWeight:700,marginBottom:20 }}>ATTENDANCE RECORD — DECEMBER 2024</div>
+              <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:20 }}>ATTENDANCE RECORD — DECEMBER 2024</div>
               <div style={{ display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:8 }}>
                 {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>(
-                  <div key={d} style={{ textAlign:'center',fontSize:11,color:'var(--t3)',fontFamily:'Rajdhani',fontWeight:600,padding:'8px 0' }}>{d}</div>
+                  <div key={d} style={{ textAlign:'center',fontSize:11,color:'var(--t3)',fontFamily:'Inter',fontWeight:600,padding:'8px 0' }}>{d}</div>
                 ))}
                 {Array.from({length:31},(_,i)=>{
                   const status = i>27?'future':i===14||i===15||i===21||i===22?'weekend':[3,10,17].includes(i)?'absent':'present';
                   return (
                     <div key={i} style={{
                       aspectRatio:'1',borderRadius:8,display:'flex',alignItems:'center',justifyContent:'center',
-                      fontSize:11,fontWeight:600,fontFamily:'Rajdhani',
+                      fontSize:11,fontWeight:600,fontFamily:'Inter',
                       background:status==='present'?'rgba(0,255,136,0.15)':status==='absent'?'rgba(255,68,102,0.15)':status==='weekend'?'var(--card)':'transparent',
                       color:status==='present'?'var(--ok)':status==='absent'?'var(--danger)':status==='weekend'?'var(--t3)':'var(--t3)',
                       border:`1px solid ${status==='present'?'rgba(0,255,136,0.3)':status==='absent'?'rgba(255,68,102,0.3)':'var(--b)'}`,
@@ -186,7 +186,7 @@ export default function HRPage() {
                   );
                 })}
               </div>
-              <div style={{ display:'flex',gap:20,marginTop:16,fontSize:12,fontFamily:'Rajdhani',color:'var(--t3)' }}>
+              <div style={{ display:'flex',gap:20,marginTop:16,fontSize:12,fontFamily:'Inter',color:'var(--t3)' }}>
                 <span style={{ color:'var(--ok)' }}>● Present: 24</span>
                 <span style={{ color:'var(--danger)' }}>● Absent: 3</span>
                 <span>● Weekends: 4</span>
@@ -201,7 +201,7 @@ export default function HRPage() {
                   <div style={{ display:'flex',alignItems:'center',gap:14 }}>
                     <FileText size={20} color="var(--a2)"/>
                     <div>
-                      <div style={{ fontFamily:'Rajdhani',fontSize:14,fontWeight:700,color:'var(--t)' }}>Payslip — {m}</div>
+                      <div style={{ fontFamily:'Inter',fontSize:14,fontWeight:700,color:'var(--t)' }}>Payslip — {m}</div>
                       <div style={{ fontSize:12,color:'var(--t3)' }}>Net Pay: ₹{(85000+i*1000).toLocaleString()}</div>
                     </div>
                   </div>

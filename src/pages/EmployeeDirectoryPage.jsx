@@ -64,8 +64,8 @@ export default function EmployeeDirectoryPage() {
     <Sidebar>
       <div style={{ maxWidth:1300 }}>
         <div style={{ marginBottom:24 }}>
-          <div style={{ fontFamily:'Orbitron',fontSize:20,fontWeight:800,marginBottom:4 }}>EMPLOYEE DIRECTORY</div>
-          <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Rajdhani' }}>
+          <div style={{ fontFamily:'Inter',fontSize:20,fontWeight:800,marginBottom:4 }}>EMPLOYEE DIRECTORY</div>
+          <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>
             AI-searchable workforce graph — {employees.length} employees
           </div>
         </div>
@@ -83,8 +83,8 @@ export default function EmployeeDirectoryPage() {
         </motion.div>
 
         {aiResult && (
-          <div style={{ marginBottom:16,padding:'10px 16px',background:'rgba(0,255,200,0.08)',border:'1px solid rgba(0,255,200,0.2)',borderRadius:10,fontSize:13,color:'var(--a)',fontFamily:'Rajdhani',fontWeight:600 }}>
-            🤖 {aiResult}
+          <div style={{ marginBottom:16,padding:'10px 16px',background:'rgba(0,255,200,0.08)',border:'1px solid rgba(0,255,200,0.2)',borderRadius:10,fontSize:13,color:'var(--a)',fontFamily:'Inter',fontWeight:600 }}>
+            {aiResult}
           </div>
         )}
 
@@ -96,7 +96,7 @@ export default function EmployeeDirectoryPage() {
           </div>
           {depts.map(d=>(
             <button key={d} onClick={()=>setDeptFilter(d)} style={{
-              padding:'6px 14px',borderRadius:20,border:'none',cursor:'pointer',fontSize:12,fontFamily:'Rajdhani',fontWeight:600,
+              padding:'6px 14px',borderRadius:20,border:'none',cursor:'pointer',fontSize:12,fontFamily:'Inter',fontWeight:600,
               background:deptFilter===d?'var(--a)':'var(--card)',
               color:deptFilter===d?'var(--bg)':'var(--t3)',transition:'all 0.2s'
             }}>{d}</button>
@@ -122,14 +122,14 @@ export default function EmployeeDirectoryPage() {
                   }}/>
                 </div>
                 <div style={{ flex:1,overflow:'hidden' }}>
-                  <div style={{ fontFamily:'Rajdhani',fontSize:15,fontWeight:700,color:'var(--t)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis' }}>{emp.name}</div>
+                  <div style={{ fontFamily:'Inter',fontSize:15,fontWeight:700,color:'var(--t)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis' }}>{emp.name}</div>
                   <div style={{ fontSize:12,color:'var(--t3)',fontFamily:'Inter' }}>{emp.role}</div>
-                  <div style={{ fontSize:11,color:DEPT_COLORS[emp.department]||'var(--a)',fontFamily:'Rajdhani',fontWeight:600 }}>{emp.department}</div>
+                  <div style={{ fontSize:11,color:DEPT_COLORS[emp.department]||'var(--a)',fontFamily:'Inter',fontWeight:600 }}>{emp.department}</div>
                 </div>
               </div>
               <div style={{ display:'flex',flexWrap:'wrap',gap:5,marginBottom:14 }}>
                 {emp.skills?.slice(0,4).map(s=>(
-                  <span key={s} style={{ padding:'3px 8px',borderRadius:20,background:'var(--bg2)',border:'1px solid var(--b)',fontSize:10,fontFamily:'Rajdhani',fontWeight:600,color:'var(--t3)' }}>{s}</span>
+                  <span key={s} style={{ padding:'3px 8px',borderRadius:20,background:'var(--bg2)',border:'1px solid var(--b)',fontSize:10,fontFamily:'Inter',fontWeight:600,color:'var(--t3)' }}>{s}</span>
                 ))}
               </div>
               <div style={{ display:'flex',flexDirection:'column',gap:5 }}>
@@ -145,7 +145,7 @@ export default function EmployeeDirectoryPage() {
         </div>
 
         {filtered.length === 0 && (
-          <div style={{ textAlign:'center',padding:'60px',color:'var(--t3)',fontFamily:'Rajdhani',fontSize:14 }}>
+          <div style={{ textAlign:'center',padding:'60px',color:'var(--t3)',fontFamily:'Inter',fontSize:14 }}>
             No employees found matching your search.
           </div>
         )}

@@ -48,9 +48,9 @@ export default function DashboardPage() {
     setSosTriggered(true);
     try {
       await axios.post(`${API}/emergency/sos`, { location: window.location.href });
-      toast.error('🚨 SOS ALERT SENT — HR & Security Notified', { duration: 5000 });
+      toast.error('SOS ALERT SENT — HR & Security Notified', { duration: 5000 });
     } catch {
-      toast.error('🚨 SOS Alert triggered (offline mode)');
+      toast.error('SOS Alert triggered (offline mode)');
     }
     setTimeout(() => setSosTriggered(false), 10000);
   };
@@ -63,8 +63,8 @@ export default function DashboardPage() {
       style={{ padding:'22px', cursor:onClick?'pointer':'default', borderLeft:`3px solid ${color}` }}>
       <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between' }}>
         <div>
-          <div style={{ fontSize:11, color:'var(--t3)', fontFamily:'Rajdhani', letterSpacing:'0.08em', textTransform:'uppercase', marginBottom:8 }}>{label}</div>
-          <div style={{ fontFamily:'Orbitron', fontSize:28, fontWeight:800, color }}>{value}</div>
+          <div style={{ fontSize:11, color:'var(--t3)', fontFamily:'Inter', letterSpacing:'0.08em', textTransform:'uppercase', marginBottom:8 }}>{label}</div>
+          <div style={{ fontFamily:'Inter', fontSize:28, fontWeight:800, color }}>{value}</div>
           {sub && <div style={{ fontSize:11, color:'var(--t3)', marginTop:4, fontFamily:'Inter' }}>{sub}</div>}
         </div>
         <div style={{ width:40,height:40,borderRadius:10,background:`${color}18`,border:`1px solid ${color}40`,display:'flex',alignItems:'center',justifyContent:'center',color }}>{icon}</div>
@@ -78,10 +78,10 @@ export default function DashboardPage() {
         {/* Header */}
         <motion.div initial={{opacity:0,y:-20}} animate={{opacity:1,y:0}} style={{ marginBottom:28, display:'flex', alignItems:'center', justifyContent:'space-between' }}>
           <div>
-            <div style={{ fontFamily:'Orbitron',fontSize:22,fontWeight:800,color:'var(--t)',marginBottom:4 }}>
-              {greeting}, <span style={{ color:'var(--a)' }}>{user?.name?.split(' ')[0]}</span> 👋
+            <div style={{ fontFamily:'Inter',fontSize:22,fontWeight:800,color:'var(--t)',marginBottom:4 }}>
+              {greeting}, <span style={{ color:'var(--a)' }}>{user?.name?.split(' ')[0]}</span> 
             </div>
-            <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Rajdhani' }}>
+            <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>
               {user?.department} · {user?.role} · {new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
             </div>
           </div>
@@ -98,7 +98,7 @@ export default function DashboardPage() {
             }}
           >
             <AlertTriangle size={16}/>
-            {sosTriggered ? '🚨 SOS SENT' : 'Emergency SOS'}
+            {sosTriggered ? 'SOS SENT' : 'Emergency SOS'}
           </motion.button>
         </motion.div>
 
@@ -106,7 +106,7 @@ export default function DashboardPage() {
         {(user?.role === 'admin' || user?.role === 'Manager') && (
           <motion.div initial={{opacity:0}} animate={{opacity:1}} className="glass"
             style={{ padding:'14px 20px', marginBottom:20, borderLeft:'3px solid var(--a2)', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-            <div style={{ fontFamily:'Rajdhani',fontSize:13,color:'var(--t2)' }}>
+            <div style={{ fontFamily:'Inter',fontSize:13,color:'var(--t2)' }}>
               <span style={{ color:'var(--a2)',fontWeight:700 }}>Admin view active</span> — You have {stats.pendingApprovals} pending approvals and full analytics access
             </div>
             <button className="btn-ghost" style={{ fontSize:12,padding:'6px 14px' }} onClick={()=>navigate('/admin')}>Admin Panel →</button>
@@ -126,8 +126,8 @@ export default function DashboardPage() {
           {/* Activity chart */}
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.1}} className="glass" style={{ padding:24, gridColumn:'1/3' }}>
             <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:20 }}>
-              <div style={{ fontFamily:'Orbitron',fontSize:13,fontWeight:700,color:'var(--t)' }}>WEEKLY ACTIVITY</div>
-              <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Rajdhani' }}>Tasks vs Tickets</div>
+              <div style={{ fontFamily:'Inter',fontSize:13,fontWeight:700,color:'var(--t)' }}>WEEKLY ACTIVITY</div>
+              <div style={{ fontSize:11,color:'var(--t3)',fontFamily:'Inter' }}>Tasks vs Tickets</div>
             </div>
             <ResponsiveContainer width="100%" height={180}>
               <AreaChart data={activityData}>
@@ -141,9 +141,9 @@ export default function DashboardPage() {
                     <stop offset="95%" stopColor="var(--warn)" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="day" tick={{ fill:'var(--t3)',fontSize:11,fontFamily:'Rajdhani' }} axisLine={false} tickLine={false}/>
+                <XAxis dataKey="day" tick={{ fill:'var(--t3)',fontSize:11,fontFamily:'Inter' }} axisLine={false} tickLine={false}/>
                 <YAxis tick={{ fill:'var(--t3)',fontSize:11 }} axisLine={false} tickLine={false}/>
-                <Tooltip contentStyle={{ background:'var(--bg2)',border:'1px solid var(--b)',borderRadius:8,fontFamily:'Rajdhani',fontSize:12 }}/>
+                <Tooltip contentStyle={{ background:'var(--bg2)',border:'1px solid var(--b)',borderRadius:8,fontFamily:'Inter',fontSize:12 }}/>
                 <Area type="monotone" dataKey="tasks" stroke="var(--a)" strokeWidth={2} fill="url(#gTasks)"/>
                 <Area type="monotone" dataKey="tickets" stroke="var(--warn)" strokeWidth={2} fill="url(#gTickets)"/>
               </AreaChart>
@@ -154,7 +154,7 @@ export default function DashboardPage() {
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.2}} className="glass" style={{ padding:24 }}>
             <div style={{ display:'flex',alignItems:'center',gap:8,marginBottom:16 }}>
               <Bell size={14} color="var(--a)"/>
-              <div style={{ fontFamily:'Orbitron',fontSize:12,fontWeight:700 }}>ANNOUNCEMENTS</div>
+              <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700 }}>ANNOUNCEMENTS</div>
             </div>
             {announcements.length === 0 ? (
               <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter',textAlign:'center',padding:'20px 0' }}>No announcements</div>
@@ -165,10 +165,10 @@ export default function DashboardPage() {
               </div>
             ))}
             {announcements.length === 0 && (
-              <div style={{ fontSize:12,color:'var(--t3)',fontFamily:'Rajdhani',padding:'8px 0' }}>
-                <div style={{ padding:'8px 10px',background:'var(--card)',borderRadius:8,marginBottom:6 }}>🎉 Q4 All-Hands Meeting — Dec 15th</div>
-                <div style={{ padding:'8px 10px',background:'var(--card)',borderRadius:8,marginBottom:6 }}>🏖️ Holiday schedule posted for 2025</div>
-                <div style={{ padding:'8px 10px',background:'var(--card)',borderRadius:8 }}>🚀 New AI features deployed to NEXUS v2.0</div>
+              <div style={{ fontSize:12,color:'var(--t3)',fontFamily:'Inter',padding:'8px 0' }}>
+                <div style={{ padding:'8px 10px',background:'var(--card)',borderRadius:8,marginBottom:6 }}>Q4 All-Hands Meeting — Dec 15th</div>
+                <div style={{ padding:'8px 10px',background:'var(--card)',borderRadius:8,marginBottom:6 }}>Holiday schedule posted for 2025</div>
+                <div style={{ padding:'8px 10px',background:'var(--card)',borderRadius:8 }}>New AI features deployed to NEXUS v2.0</div>
               </div>
             )}
           </motion.div>
@@ -178,9 +178,9 @@ export default function DashboardPage() {
             <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16 }}>
               <div style={{ display:'flex',alignItems:'center',gap:8 }}>
                 <Ticket size={14} color="var(--warn)"/>
-                <div style={{ fontFamily:'Orbitron',fontSize:12,fontWeight:700 }}>MY TICKETS</div>
+                <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700 }}>MY TICKETS</div>
               </div>
-              <button onClick={()=>navigate('/it')} style={{ background:'transparent',border:'none',color:'var(--a)',cursor:'pointer',fontSize:11,fontFamily:'Rajdhani',fontWeight:600 }}>
+              <button onClick={()=>navigate('/it')} style={{ background:'transparent',border:'none',color:'var(--a)',cursor:'pointer',fontSize:11,fontFamily:'Inter',fontWeight:600 }}>
                 <Plus size={12} style={{ display:'inline' }}/> New
               </button>
             </div>
@@ -191,9 +191,9 @@ export default function DashboardPage() {
             ].map((t,i)=>(
               <div key={i} style={{ padding:'10px 12px',background:'var(--bg2)',borderRadius:10,marginBottom:8,cursor:'pointer' }} onClick={()=>navigate('/it')}>
                 <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:4 }}>
-                  <div style={{ fontFamily:'Orbitron',fontSize:10,color:'var(--t3)' }}>{t.id}</div>
+                  <div style={{ fontFamily:'Inter',fontSize:10,color:'var(--t3)' }}>{t.id}</div>
                   <div style={{
-                    fontSize:10, fontFamily:'Rajdhani', fontWeight:700, padding:'2px 8px', borderRadius:20,
+                    fontSize:10, fontFamily:'Inter', fontWeight:700, padding:'2px 8px', borderRadius:20,
                     background: t.status==='Open'?'rgba(255,170,0,0.15)':t.status==='In Progress'?'rgba(0,170,255,0.15)':'rgba(0,255,136,0.15)',
                     color: t.status==='Open'?'var(--warn)':t.status==='In Progress'?'var(--a2)':'var(--ok)',
                   }}>{t.status}</div>
@@ -205,17 +205,17 @@ export default function DashboardPage() {
 
           {/* Quick Actions */}
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.35}} className="glass" style={{ padding:24 }}>
-            <div style={{ fontFamily:'Orbitron',fontSize:12,fontWeight:700,marginBottom:16 }}>QUICK ACTIONS</div>
+            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:16 }}>QUICK ACTIONS</div>
             {[
-              { label:'Apply Leave', icon:'🏖️', path:'/hr', color:'var(--ok)' },
-              { label:'Raise IT Ticket', icon:'🎫', path:'/it', color:'var(--warn)' },
-              { label:'View Analytics', icon:'📊', path:'/analytics', color:'var(--a)' },
-              { label:'Employee Directory', icon:'👥', path:'/directory', color:'var(--a2)' },
+              { label:'Apply Leave', icon:'️', path:'/hr', color:'var(--ok)' },
+              { label:'Raise IT Ticket', icon:'', path:'/it', color:'var(--warn)' },
+              { label:'View Analytics', icon:'', path:'/analytics', color:'var(--a)' },
+              { label:'Employee Directory', icon:'', path:'/directory', color:'var(--a2)' },
             ].map((a,i)=>(
               <button key={i} onClick={()=>navigate(a.path)} style={{
                 width:'100%',display:'flex',alignItems:'center',gap:12,padding:'11px 14px',
                 borderRadius:10,border:`1px solid ${a.color}25`,background:`${a.color}08`,
-                color:'var(--t)',cursor:'pointer',marginBottom:8,fontFamily:'Rajdhani',
+                color:'var(--t)',cursor:'pointer',marginBottom:8,fontFamily:'Inter',
                 fontSize:13,fontWeight:600,transition:'all 0.2s',textAlign:'left',
               }}>
                 <span style={{ fontSize:18 }}>{a.icon}</span> {a.label}

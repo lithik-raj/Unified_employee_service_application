@@ -9,10 +9,10 @@ import FingerprintAuth from '../components/biometric/FingerprintAuth';
 import toast from 'react-hot-toast';
 
 const METHODS = [
-  { id:'password', label:'Password', icon:'🔑' },
-  { id:'face',     label:'Face ID',  icon:'👁️' },
-  { id:'fingerprint', label:'Fingerprint', icon:'👆' },
-  { id:'google',   label:'Google',   icon:'🔷' },
+  { id:'password', label:'Password', icon:'' },
+  { id:'face',     label:'Face ID',  icon:'️' },
+  { id:'fingerprint', label:'Fingerprint', icon:'' },
+  { id:'google',   label:'Google',   icon:'' },
 ];
 
 export default function LoginPage() {
@@ -57,9 +57,9 @@ export default function LoginPage() {
 
         {/* Logo */}
         <div style={{ textAlign:'center', marginBottom:32 }}>
-          <div style={{ width:56,height:56,borderRadius:16,background:'linear-gradient(135deg,var(--a),var(--a2))',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Orbitron',fontSize:24,fontWeight:900,color:'var(--bg)',margin:'0 auto 14px',boxShadow:'var(--glow)' }}>N</div>
-          <div style={{ fontFamily:'Orbitron',fontSize:18,fontWeight:800,color:'var(--a)',letterSpacing:'0.1em' }}>NEXUS AI</div>
-          <div style={{ fontSize:12,color:'var(--t3)',fontFamily:'Rajdhani',marginTop:4 }}>Authenticate to enter the system</div>
+          <div style={{ width:56,height:56,borderRadius:16,background:'linear-gradient(135deg,var(--a),var(--a2))',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Inter',fontSize:24,fontWeight:900,color:'var(--bg)',margin:'0 auto 14px',boxShadow:'var(--glow)' }}>N</div>
+          <div style={{ fontFamily:'Inter',fontSize:18,fontWeight:800,color:'var(--a)',letterSpacing:'0.1em' }}>NEXUS AI</div>
+          <div style={{ fontSize:12,color:'var(--t3)',fontFamily:'Inter',marginTop:4 }}>Authenticate to enter the system</div>
         </div>
 
         {/* Method selector */}
@@ -69,7 +69,7 @@ export default function LoginPage() {
               padding:'8px 4px', borderRadius:9, border:'none', cursor:'pointer',
               background: method===m.id ? 'linear-gradient(135deg,var(--a),var(--a2))' : 'transparent',
               color: method===m.id ? 'var(--bg)' : 'var(--t3)',
-              fontFamily:'Rajdhani', fontSize:11, fontWeight:600,
+              fontFamily:'Inter', fontSize:11, fontWeight:600,
               display:'flex', flexDirection:'column', alignItems:'center', gap:3,
               transition:'all 0.2s',
             }}>
@@ -113,7 +113,7 @@ export default function LoginPage() {
           {/* FACE */}
           {method === 'face' && (
             <motion.div key="face" initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-20}}>
-              <div style={{ marginBottom:16, fontFamily:'Rajdhani', fontSize:13, color:'var(--t2)', textAlign:'center', lineHeight:1.6 }}>
+              <div style={{ marginBottom:16, fontFamily:'Inter', fontSize:13, color:'var(--t2)', textAlign:'center', lineHeight:1.6 }}>
                 <span style={{ color:'var(--a)' }}>Real ML face recognition</span> — your face embedding is matched against stored vectors
               </div>
               <FaceScanner mode="login" onDescriptor={handleFaceDescriptor} livenessCheck={true}/>
@@ -131,7 +131,7 @@ export default function LoginPage() {
           {method === 'google' && (
             <motion.div key="google" initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-20}}
               style={{ textAlign:'center', padding:'20px 0' }}>
-              <div style={{ marginBottom:20, fontFamily:'Rajdhani', fontSize:14, color:'var(--t2)' }}>
+              <div style={{ marginBottom:20, fontFamily:'Inter', fontSize:14, color:'var(--t2)' }}>
                 Sign in with your Google Workspace account
               </div>
               <div style={{ display:'flex', justifyContent:'center' }}>

@@ -144,7 +144,7 @@ export default function FingerprintAuth({ mode = 'register', userId, onSuccess, 
          <Fingerprint size={48} color="var(--a)"/>}
       </motion.div>
 
-      <div style={{ fontFamily:'Rajdhani', fontSize:15, fontWeight:600,
+      <div style={{ fontFamily:'Inter', fontSize:15, fontWeight:600,
         color: status==='done' ? 'var(--ok)' : status==='error' ? 'var(--danger)' : 'var(--t)' }}>
         {message || (mode === 'register' ? 'Tap to register fingerprint' : 'Tap to scan fingerprint')}
       </div>
@@ -164,7 +164,7 @@ export default function FingerprintAuth({ mode = 'register', userId, onSuccess, 
         <div style={{ marginTop: 12 }}>
           <button type="button" onClick={handleSimulatedSuccess} className="btn-ghost"
             style={{ fontSize: 12, padding: '6px 14px', borderRadius: 8, borderColor: 'var(--a)', color: 'var(--a)', cursor: 'pointer' }}>
-            ⚡ Instant Fingerprint (Fast Demo)
+            Instant Fingerprint (Fast Demo)
           </button>
         </div>
       )}

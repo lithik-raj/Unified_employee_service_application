@@ -54,8 +54,8 @@ export default function SignupPage() {
 
         {/* Header */}
         <div style={{ textAlign:'center', marginBottom:28 }}>
-          <div style={{ fontFamily:'Orbitron',fontSize:18,fontWeight:800,color:'var(--a)',letterSpacing:'0.1em' }}>CREATE ACCOUNT</div>
-          <div style={{ fontSize:12,color:'var(--t3)',marginTop:4,fontFamily:'Rajdhani' }}>Set up your NEXUS AI workplace identity</div>
+          <div style={{ fontFamily:'Inter',fontSize:18,fontWeight:800,color:'var(--a)',letterSpacing:'0.1em' }}>CREATE ACCOUNT</div>
+          <div style={{ fontSize:12,color:'var(--t3)',marginTop:4,fontFamily:'Inter' }}>Set up your NEXUS AI workplace identity</div>
         </div>
 
         {/* Step indicators */}
@@ -72,7 +72,7 @@ export default function SignupPage() {
                 }}>
                   {i < step ? <Check size={14}/> : i+1}
                 </div>
-                <div style={{ fontSize:10, color:i===step?'var(--a)':'var(--t3)', marginTop:5, fontFamily:'Rajdhani', fontWeight:600, letterSpacing:'0.05em' }}>{s}</div>
+                <div style={{ fontSize:10, color:i===step?'var(--a)':'var(--t3)', marginTop:5, fontFamily:'Inter', fontWeight:600, letterSpacing:'0.05em' }}>{s}</div>
               </div>
               {i < STEPS.length-1 && <div style={{ flex:1, height:2, background:'var(--b)', maxWidth:30, margin:'0 4px', marginBottom:20 }}/>}
             </React.Fragment>
@@ -139,7 +139,7 @@ export default function SignupPage() {
           {step === 1 && (
             <motion.div key="s1" initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-30}}>
               <div style={{ textAlign:'center',marginBottom:16 }}>
-                <div style={{ fontFamily:'Rajdhani',fontSize:14,color:'var(--t2)',lineHeight:1.6 }}>
+                <div style={{ fontFamily:'Inter',fontSize:14,color:'var(--t2)',lineHeight:1.6 }}>
                   We'll capture <span style={{ color:'var(--a)',fontWeight:700 }}>12 face embeddings</span> using TensorFlow facial recognition.<br/>
                   Liveness detection active — please blink and move your head.
                 </div>
@@ -155,7 +155,7 @@ export default function SignupPage() {
           {step === 2 && (
             <motion.div key="s2" initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-30}}>
               <div style={{ textAlign:'center',marginBottom:12 }}>
-                <div style={{ fontFamily:'Rajdhani',fontSize:14,color:'var(--t2)',lineHeight:1.6 }}>
+                <div style={{ fontFamily:'Inter',fontSize:14,color:'var(--t2)',lineHeight:1.6 }}>
                   Register your <span style={{ color:'var(--a)',fontWeight:700 }}>fingerprint</span> using WebAuthn / Touch ID / Windows Hello
                 </div>
               </div>
@@ -173,8 +173,8 @@ export default function SignupPage() {
                 style={{ width:80,height:80,borderRadius:'50%',background:'rgba(0,255,136,0.15)',border:'2px solid var(--ok)',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 20px',boxShadow:'0 0 30px rgba(0,255,136,0.3)' }}>
                 <Check size={36} color="var(--ok)"/>
               </motion.div>
-              <div style={{ fontFamily:'Orbitron',fontSize:16,fontWeight:700,color:'var(--ok)',marginBottom:10 }}>IDENTITY REGISTERED</div>
-              <div style={{ fontFamily:'Rajdhani',fontSize:13,color:'var(--t2)',marginBottom:6 }}>
+              <div style={{ fontFamily:'Inter',fontSize:16,fontWeight:700,color:'var(--ok)',marginBottom:10 }}>IDENTITY REGISTERED</div>
+              <div style={{ fontFamily:'Inter',fontSize:13,color:'var(--t2)',marginBottom:6 }}>
                 {!faceSkipped && '✓ Face recognition enrolled'}<br/>
                 {!fpSkipped && '✓ Fingerprint registered'}
               </div>

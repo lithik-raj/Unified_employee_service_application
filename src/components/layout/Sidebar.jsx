@@ -55,13 +55,13 @@ export default function Sidebar({ children }) {
           background: 'linear-gradient(135deg, var(--a), var(--a2))',
           display:'flex', alignItems:'center', justifyContent:'center',
           fontSize: 18, fontWeight: 900, color: 'var(--bg)',
-          fontFamily: 'Orbitron', flexShrink: 0,
+          fontFamily: 'Inter', flexShrink: 0,
           boxShadow: 'var(--glow)'
         }}>N</div>
         {!collapsed && (
           <div>
-            <div style={{ fontFamily:'Orbitron', fontSize:14, fontWeight:800, color:'var(--a)', letterSpacing:'0.1em' }}>NEXUS</div>
-            <div style={{ fontSize:10, color:'var(--t3)', fontFamily:'Rajdhani', letterSpacing:'0.15em' }}>WORKPLACE OS</div>
+            <div style={{ fontFamily:'Inter', fontSize:14, fontWeight:800, color:'var(--a)', letterSpacing:'0.1em' }}>NEXUS</div>
+            <div style={{ fontSize:10, color:'var(--t3)', fontFamily:'Inter', letterSpacing:'0.15em' }}>WORKPLACE OS</div>
           </div>
         )}
       </div>
@@ -78,7 +78,7 @@ export default function Sidebar({ children }) {
             }}>{user?.name?.[0]?.toUpperCase()}</div>
             <div style={{ overflow:'hidden' }}>
               <div style={{ fontSize:13, fontWeight:600, color:'var(--t)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{user?.name}</div>
-              <div style={{ fontSize:10, color:'var(--a)', fontFamily:'Rajdhani', textTransform:'uppercase', letterSpacing:'0.1em' }}>{user?.role}</div>
+              <div style={{ fontSize:10, color:'var(--a)', fontFamily:'Inter', textTransform:'uppercase', letterSpacing:'0.1em' }}>{user?.role}</div>
             </div>
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function Sidebar({ children }) {
               marginBottom:4, transition:'all 0.2s',
               justifyContent: collapsed ? 'center' : 'flex-start',
               boxShadow: isActive(item.path) ? 'var(--glow)' : 'none',
-              fontFamily:'Rajdhani', fontSize:14, fontWeight:600, letterSpacing:'0.04em',
+              fontFamily:'Inter', fontSize:14, fontWeight:600, letterSpacing:'0.04em',
             }}
           >
             {item.icon}
@@ -109,7 +109,7 @@ export default function Sidebar({ children }) {
 
         {(user?.role === 'admin' || user?.role === 'hr') && (
           <>
-            {!collapsed && <div style={{ fontSize:10, color:'var(--t3)', padding:'12px 14px 6px', letterSpacing:'0.1em', fontFamily:'Rajdhani' }}>ADMIN</div>}
+            {!collapsed && <div style={{ fontSize:10, color:'var(--t3)', padding:'12px 14px 6px', letterSpacing:'0.1em', fontFamily:'Inter' }}>ADMIN</div>}
             {adminItems.map(item => (
               <button key={item.path}
                 onClick={() => navigate(item.path)}
@@ -122,7 +122,7 @@ export default function Sidebar({ children }) {
                   borderLeft:isActive(item.path)?'3px solid var(--a)':'3px solid transparent',
                   marginBottom:4, transition:'all 0.2s',
                   justifyContent:collapsed?'center':'flex-start',
-                  fontFamily:'Rajdhani', fontSize:14, fontWeight:600,
+                  fontFamily:'Inter', fontSize:14, fontWeight:600,
                 }}
               >{item.icon}{!collapsed && item.label}</button>
             ))}
@@ -138,7 +138,7 @@ export default function Sidebar({ children }) {
           padding:'11px 14px', borderRadius:10, border:'none', cursor:'pointer',
           background:'transparent', color:'var(--danger)',
           justifyContent:collapsed?'center':'flex-start',
-          fontFamily:'Rajdhani', fontSize:14, fontWeight:600, marginTop:4,
+          fontFamily:'Inter', fontSize:14, fontWeight:600, marginTop:4,
           transition:'all 0.2s',
         }}>
           <LogOut size={18}/>
@@ -175,12 +175,12 @@ export default function Sidebar({ children }) {
           display:'flex', alignItems:'center', justifyContent:'space-between',
           padding:'0 24px', backdropFilter:'blur(20px)', position:'sticky', top:0, zIndex:50
         }}>
-          <div style={{ fontFamily:'Orbitron', fontSize:13, color:'var(--t2)', letterSpacing:'0.08em' }}>
+          <div style={{ fontFamily:'Inter', fontSize:13, color:'var(--t2)', letterSpacing:'0.08em' }}>
             {navItems.find(n=>n.path===location.pathname)?.label || 'NEXUS AI'}
           </div>
           <div style={{ display:'flex', alignItems:'center', gap:12 }}>
             <VoiceAssistant />
-            <button style={{ background:'transparent', border:'1px solid var(--b)', color:'var(--t2)', padding:'6px 10px', borderRadius:8, cursor:'pointer', display:'flex', alignItems:'center', gap:6, fontSize:12, fontFamily:'Rajdhani' }}>
+            <button style={{ background:'transparent', border:'1px solid var(--b)', color:'var(--t2)', padding:'6px 10px', borderRadius:8, cursor:'pointer', display:'flex', alignItems:'center', gap:6, fontSize:12, fontFamily:'Inter' }}>
               <Bell size={14}/> <span style={{ background:'var(--a)', color:'var(--bg)', borderRadius:'50%', padding:'1px 5px', fontSize:10 }}>3</span>
             </button>
             <div style={{

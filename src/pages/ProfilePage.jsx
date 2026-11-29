@@ -20,8 +20,8 @@ export default function ProfilePage() {
     <Sidebar>
       <div style={{ maxWidth:800 }}>
         <div style={{ marginBottom:24 }}>
-          <div style={{ fontFamily:'Orbitron',fontSize:20,fontWeight:800,marginBottom:4 }}>MY PROFILE</div>
-          <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Rajdhani' }}>Manage your identity and biometric credentials</div>
+          <div style={{ fontFamily:'Inter',fontSize:20,fontWeight:800,marginBottom:4 }}>MY PROFILE</div>
+          <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>Manage your identity and biometric credentials</div>
         </div>
 
         {/* Profile card */}
@@ -34,8 +34,8 @@ export default function ProfilePage() {
               <div style={{ position:'absolute',bottom:0,right:0,width:24,height:24,borderRadius:'50%',background:'var(--ok)',border:'3px solid var(--bg2)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:10 }}>✓</div>
             </div>
             <div>
-              <div style={{ fontFamily:'Orbitron',fontSize:18,fontWeight:800,color:'var(--t)' }}>{user?.name}</div>
-              <div style={{ fontSize:13,color:'var(--a)',fontFamily:'Rajdhani',fontWeight:600 }}>{user?.role} · {user?.department}</div>
+              <div style={{ fontFamily:'Inter',fontSize:18,fontWeight:800,color:'var(--t)' }}>{user?.name}</div>
+              <div style={{ fontSize:13,color:'var(--a)',fontFamily:'Inter',fontWeight:600 }}>{user?.role} · {user?.department}</div>
               <div style={{ fontSize:12,color:'var(--t3)',fontFamily:'Inter' }}>{user?.email}</div>
             </div>
             <button onClick={()=>setEditing(!editing)} className="btn-ghost" style={{ marginLeft:'auto',display:'flex',alignItems:'center',gap:6,fontSize:12 }}>
@@ -68,16 +68,16 @@ export default function ProfilePage() {
 
         {/* Biometric credentials */}
         <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.1}} className="glass" style={{ padding:28 }}>
-          <div style={{ fontFamily:'Orbitron',fontSize:12,fontWeight:700,marginBottom:20,display:'flex',alignItems:'center',gap:8 }}>
+          <div style={{ fontFamily:'Inter',fontSize:12,fontWeight:700,marginBottom:20,display:'flex',alignItems:'center',gap:8 }}>
             <Shield size={14} color="var(--a)"/>BIOMETRIC CREDENTIALS
           </div>
           <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,marginBottom:20 }}>
             <div style={{ padding:'20px',background:'var(--bg2)',borderRadius:12,border:`1px solid ${user?.faceRegistered?'rgba(0,255,136,0.3)':'var(--b)'}` }}>
               <div style={{ display:'flex',alignItems:'center',gap:10,marginBottom:10 }}>
                 <Eye size={20} color={user?.faceRegistered?'var(--ok)':'var(--t3)'}/>
-                <div style={{ fontFamily:'Rajdhani',fontSize:14,fontWeight:700 }}>Face Recognition</div>
+                <div style={{ fontFamily:'Inter',fontSize:14,fontWeight:700 }}>Face Recognition</div>
               </div>
-              <div style={{ fontSize:12,color:user?.faceRegistered?'var(--ok)':'var(--t3)',fontFamily:'Rajdhani',marginBottom:12 }}>
+              <div style={{ fontSize:12,color:user?.faceRegistered?'var(--ok)':'var(--t3)',fontFamily:'Inter',marginBottom:12 }}>
                 {user?.faceRegistered ? '✓ 12 face samples enrolled' : 'Not registered'}
               </div>
               <button className="btn-ghost" style={{ fontSize:12,width:'100%' }} onClick={()=>setShowFaceReg(!showFaceReg)}>
@@ -87,9 +87,9 @@ export default function ProfilePage() {
             <div style={{ padding:'20px',background:'var(--bg2)',borderRadius:12,border:`1px solid ${user?.fingerprintRegistered?'rgba(0,255,136,0.3)':'var(--b)'}` }}>
               <div style={{ display:'flex',alignItems:'center',gap:10,marginBottom:10 }}>
                 <Fingerprint size={20} color={user?.fingerprintRegistered?'var(--ok)':'var(--t3)'}/>
-                <div style={{ fontFamily:'Rajdhani',fontSize:14,fontWeight:700 }}>Fingerprint</div>
+                <div style={{ fontFamily:'Inter',fontSize:14,fontWeight:700 }}>Fingerprint</div>
               </div>
-              <div style={{ fontSize:12,color:user?.fingerprintRegistered?'var(--ok)':'var(--t3)',fontFamily:'Rajdhani',marginBottom:12 }}>
+              <div style={{ fontSize:12,color:user?.fingerprintRegistered?'var(--ok)':'var(--t3)',fontFamily:'Inter',marginBottom:12 }}>
                 {user?.fingerprintRegistered ? '✓ WebAuthn credential registered' : 'Not registered'}
               </div>
               <button className="btn-ghost" style={{ fontSize:12,width:'100%' }} onClick={()=>setShowFpReg(!showFpReg)}>

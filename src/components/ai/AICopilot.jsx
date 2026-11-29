@@ -81,7 +81,7 @@ export default function AICopilot({ embedded = false }) {
             <Bot size={16} color="var(--bg)"/>
           </div>
           <div>
-            <div style={{ fontFamily:'Orbitron', fontSize:12, fontWeight:700, color:'var(--a)' }}>NEXUS AI</div>
+            <div style={{ fontFamily:'Inter', fontSize:12, fontWeight:700, color:'var(--a)' }}>NEXUS AI</div>
             <div style={{ display:'flex', alignItems:'center', gap:5, fontSize:10, color:'var(--t3)' }}>
               <div style={{ width:6, height:6, borderRadius:'50%', background:'var(--ok)', animation:'blink 2s ease infinite' }}/>
               Online · Powered by LLM
@@ -119,7 +119,7 @@ export default function AICopilot({ embedded = false }) {
             }}>
               {m.content}
               {m.action && (
-                <div style={{ marginTop:8, padding:'6px 10px', background:'rgba(0,255,200,0.1)', borderRadius:8, fontSize:11, color:'var(--a)', fontFamily:'Rajdhani', fontWeight:600 }}>
+                <div style={{ marginTop:8, padding:'6px 10px', background:'rgba(0,255,200,0.1)', borderRadius:8, fontSize:11, color:'var(--a)', fontFamily:'Inter', fontWeight:600 }}>
                   ✓ Action: {m.action}
                 </div>
               )}
@@ -149,7 +149,7 @@ export default function AICopilot({ embedded = false }) {
         {QUICK_CMDS.slice(0,3).map(cmd => (
           <button key={cmd} onClick={() => sendMessage(cmd)} style={{
             background:'var(--card)', border:'1px solid var(--b)', color:'var(--t2)',
-            padding:'5px 10px', borderRadius:20, fontSize:11, fontFamily:'Rajdhani', cursor:'pointer',
+            padding:'5px 10px', borderRadius:20, fontSize:11, fontFamily:'Inter', cursor:'pointer',
             whiteSpace:'nowrap', transition:'all 0.2s', flexShrink:0,
           }}>{cmd}</button>
         ))}
