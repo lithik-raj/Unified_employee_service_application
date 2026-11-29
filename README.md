@@ -10,7 +10,7 @@ The platform combines full-stack development, machine learning, intelligent assi
 
 ## 🌐 Live Demo & Project Links
 
-- **Live Application:** https://unified-employee-service-application-lithik-raj.vercel.app
+- **Live Application:** https://unified-employee-service-applicatio.vercel.app
 - **GitHub Repository:** https://github.com/lithik-raj/Unified_employee_service_application
 - **Developer Portfolio:** https://lithik-raj.github.io/
 
@@ -123,7 +123,7 @@ docker-compose up --build
 The frontend application is deployed on Vercel.
 
 **Live URL:**  
-https://unified-employee-service-application-lithik-raj.vercel.app
+https://unified-employee-service-applicatio.vercel.app
 
 ---
 
