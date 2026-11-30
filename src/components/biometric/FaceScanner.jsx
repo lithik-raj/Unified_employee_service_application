@@ -168,7 +168,7 @@ export default function FaceScanner({
 
         // Landmarks
         resized.landmarks.positions.forEach(pt => {
-          ctx.fillStyle = 'rgba(0,255,200,0.6)';
+          ctx.fillStyle = 'rgba(37, 99, 235, 0.7)';
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, 1.2, 0, Math.PI * 2);
           ctx.fill();
@@ -235,22 +235,13 @@ export default function FaceScanner({
       <div style={{
         position: 'relative', display: 'inline-block',
         borderRadius: 16, overflow: 'hidden',
-        border: `2px solid ${status === 'done' ? 'var(--ok, #00ff88)' : status === 'error' ? 'var(--danger, #ff4466)' : 'var(--a, #2563eb)'}`,
-        boxShadow: `0 0 30px ${status === 'done' ? 'rgba(0,255,136,0.3)' : 'rgba(0,255,200,0.3)'}`,
+        border: `2px solid ${status === 'done' ? 'var(--ok, #16a34a)' : status === 'error' ? 'var(--danger, #dc2626)' : 'var(--a2, #2563eb)'}`,
+        boxShadow: '0 4px 16px rgba(0, 0, 0, 0.12)',
       }}>
         <video ref={videoRef} autoPlay muted playsInline
           style={{ display: 'block', width: 380, height: 285, objectFit: 'cover', background: '#000' }}/>
         <canvas ref={canvasRef}
           style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none' }}/>
-
-        {/* Scan line animation */}
-        {status === 'scanning' && (
-          <div style={{
-            position:'absolute', left:0, right:0, height:2,
-            background:'linear-gradient(90deg, transparent, var(--a, #2563eb), transparent)',
-            animation:'scanLine 2.5s linear infinite', top:0
-          }}/>
-        )}
 
         {/* Corner overlay */}
         <div style={{ position:'absolute', top:8, left:8, width:20, height:20, borderTop:'2px solid var(--a)', borderLeft:'2px solid var(--a)', borderRadius:'4px 0 0 0' }}/>

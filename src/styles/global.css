@@ -2,9 +2,8 @@
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 
-/* Graphite (default) */
 /* Graphite Dark */
-[data-theme="neon"]{
+[data-theme="graphite"]{
   color-scheme: dark;
   --bg:#141415;--bg2:#19191b;--bg3:#232325;
   --card:#19191b;--card-h:#232325;
@@ -166,9 +165,7 @@ label{
   color:var(--t2);font-family:'Inter',sans-serif;
 }
 
-@keyframes scanLine{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
 .fadeUp{animation:fadeUp 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;}
-.pulse{animation:none;}

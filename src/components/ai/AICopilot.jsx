@@ -2,8 +2,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Bot, User, Loader, X, Maximize2, Minimize2 } from 'lucide-react';
 import axios from 'axios';
+import { getApiBaseUrl } from '../../services/apiConfig';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API = getApiBaseUrl();
 
 const QUICK_CMDS = [
   'Show open IT tickets',
@@ -119,7 +120,7 @@ export default function AICopilot({ embedded = false }) {
             }}>
               {m.content}
               {m.action && (
-                <div style={{ marginTop:8, padding:'6px 10px', background:'rgba(0,255,200,0.1)', borderRadius:8, fontSize:11, color:'var(--a)', fontFamily:'Inter', fontWeight:600 }}>
+                <div style={{ marginTop:8, padding:'6px 10px', background:'var(--bg3)', border:'1px solid var(--b)', borderRadius:8, fontSize:11, color:'var(--a2)', fontFamily:'Inter', fontWeight:600 }}>
                   Action: {m.action}
                 </div>
               )}
@@ -182,13 +183,12 @@ export default function AICopilot({ embedded = false }) {
         )}
       </AnimatePresence>
       <button onClick={() => setOpen(!open)} style={{
-        position:'fixed', bottom:24, right:24, width:56, height:56,
-        borderRadius:'50%', background:'linear-gradient(135deg, var(--a), var(--a2))',
-        border:'none', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center',
-        boxShadow:'var(--glows)', zIndex:1000, transition:'all 0.3s',
-        animation:'pulse 3s ease infinite',
+        position:'fixed', bottom:24, right:24, width:52, height:52,
+        borderRadius:'50%', background:'var(--a)',
+        border:'1px solid var(--bh)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center',
+        boxShadow:'0 8px 24px rgba(0,0,0,0.16)', zIndex:1000, transition:'all 0.2s',
       }}>
-        <Bot size={24} color="var(--bg)"/>
+        <Bot size={22} color="var(--bg)"/>
       </button>
     </>
   );

@@ -5,6 +5,7 @@ const fs = require('fs');
 const axios = require('axios');
 const { auth } = require('../middleware/auth');
 const Ticket = require('../models/Ticket');
+const mlEngine = require('../utils/mlEngine');
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -16,23 +17,16 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-// AI ticket suggestion (call ML service or fallback)
+// AI ticket suggestion (call ML service or fallback to built-in calibrated ML engine)
 async function getAISuggestion(text) {
-  try {
-    const { data } = await axios.post(`${process.env.ML_SERVICE_URL}/classify-ticket`, { text }, { timeout: 3000 });
-    return { category: data.category, suggestion: data.suggestion };
-  } catch {
-    const kw = text.toLowerCase();
-    if (kw.includes('slow') || kw.includes('laptop') || kw.includes('computer'))
-      return { category:'IT', suggestion:'Try: Clear temp files, check startup programs, run Windows Update' };
-    if (kw.includes('vpn') || kw.includes('network') || kw.includes('internet'))
-      return { category:'IT', suggestion:'Check network settings, restart router, update VPN client' };
-    if (kw.includes('leave') || kw.includes('salary') || kw.includes('payslip'))
-      return { category:'HR', suggestion:'Contact HR at hr@nexus.ai or use the HR Portal' };
-    if (kw.includes('budget') || kw.includes('expense') || kw.includes('reimbursement'))
-      return { category:'Finance', suggestion:'Submit expense claim through Finance portal with receipts' };
-    return { category:'IT', suggestion:'A specialist will review your ticket within 2 business hours.' };
+  const cleanText = String(text || '').trim() || 'General workplace support request';
+  if (process.env.ML_SERVICE_URL) {
+    try {
+      const { data } = await axios.post(`${process.env.ML_SERVICE_URL.replace(/\/+$/, '')}/classify-ticket`, { text: cleanText }, { timeout: 2500 });
+      return data;
+    } catch {}
   }
+  return mlEngine.classifyTicket(cleanText);
 }
 
 // Create ticket

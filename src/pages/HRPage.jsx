@@ -4,9 +4,10 @@ import { Calendar, CheckCircle, XCircle, Clock, FileText, Download, Plus } from 
 import axios from 'axios';
 import Sidebar from '../components/layout/Sidebar';
 import { useAuthStore } from '../context/authStore';
+import { getApiBaseUrl } from '../services/apiConfig';
 import toast from 'react-hot-toast';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API = getApiBaseUrl();
 const LEAVE_TYPES = ['Annual Leave','Sick Leave','Casual Leave','Maternity Leave','Paternity Leave','Emergency Leave'];
 
 export default function HRPage() {
@@ -21,8 +22,12 @@ export default function HRPage() {
 
   const fetchLeaves = async () => {
     try {
-      const { data } = await axios.get(`${API}/hr/my-leaves`);
-      setLeaves(data);
+      const { data } = await axios.get(`${API}/hr/my-leaves`, { timeout: 3000 });
+      if (Array.isArray(data)) {
+        setLeaves(data);
+      } else {
+        throw new Error('Invalid leaves payload');
+      }
     } catch {
       setLeaves([
         { _id:'1',type:'Annual Leave',startDate:'2024-12-20',endDate:'2024-12-24',status:'Approved',reason:'Family vacation' },
@@ -59,11 +64,11 @@ export default function HRPage() {
         {/* Tabs */}
         <div style={{ display:'flex',gap:8,marginBottom:24,background:'var(--bg2)',padding:5,borderRadius:12,width:'fit-content' }}>
           {TABS.map(t=>(
-            <button key={t} onClick={()=>setTab(t)} style={{
+              <button key={t} onClick={()=>setTab(t)} style={{
               padding:'8px 20px',borderRadius:9,border:'none',cursor:'pointer',
-              background:tab===t?'linear-gradient(135deg,var(--a),var(--a2))':'transparent',
+              background:tab===t?'var(--a)':'transparent',
               color:tab===t?'var(--bg)':'var(--t3)',
-              fontFamily:'Inter',fontSize:13,fontWeight:600,
+              fontFamily:'Inter',fontSize:13,fontWeight:500,
               textTransform:'capitalize',transition:'all 0.2s'
             }}>{t}</button>
           ))}
@@ -119,8 +124,8 @@ export default function HRPage() {
                     <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:14 }}>
                       <div>
                         <label>Leave Type</label>
-                        <select value={form.type} onChange={e=>setForm(p=>({...p,type:e.target.value}))} style={{ background:'var(--bg2)', color:'var(--t)', colorScheme:'dark' }}>
-                          {LEAVE_TYPES.map(l=><option key={l} value={l} style={{ background:'#050d1a', color:'#e8fff8' }}>{l}</option>)}
+                        <select value={form.type} onChange={e=>setForm(p=>({...p,type:e.target.value}))}>
+                          {LEAVE_TYPES.map(l=><option key={l} value={l}>{l}</option>)}
                         </select>
                       </div>
                       <div style={{ gridColumn:'1/-1' }}>

@@ -3,8 +3,9 @@ import { motion } from 'framer-motion';
 import { Search, Mail, Phone, Bot } from 'lucide-react';
 import axios from 'axios';
 import Sidebar from '../components/layout/Sidebar';
+import { getApiBaseUrl } from '../services/apiConfig';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API = getApiBaseUrl();
 
 const DEMO_EMPLOYEES = [
   { _id:'1', name:'Arjun Sharma', department:'Engineering', role:'Senior Engineer', skills:['React','Node.js','Python','AWS'], email:'arjun@nexus.ai', phone:'+91 98765 43210', status:'online' },
@@ -29,7 +30,9 @@ export default function EmployeeDirectoryPage() {
   const [loadingAI, setLoadingAI] = useState(false);
 
   useEffect(() => {
-    axios.get(`${API}/employees`).then(r=>setEmployees(r.data)).catch(()=>{});
+    axios.get(`${API}/employees`, { timeout: 3000 }).then(r=>{
+      if (Array.isArray(r.data)) setEmployees(r.data);
+    }).catch(()=>{});
   }, []);
 
   const handleAISearch = async () => {
@@ -83,7 +86,7 @@ export default function EmployeeDirectoryPage() {
         </motion.div>
 
         {aiResult && (
-          <div style={{ marginBottom:16,padding:'10px 16px',background:'rgba(0,255,200,0.08)',border:'1px solid rgba(0,255,200,0.2)',borderRadius:10,fontSize:13,color:'var(--a)',fontFamily:'Inter',fontWeight:600 }}>
+          <div style={{ marginBottom:16,padding:'10px 16px',background:'var(--bg2)',border:'1px solid var(--bh)',borderRadius:10,fontSize:13,color:'var(--a2)',fontFamily:'Inter',fontWeight:500 }}>
             {aiResult}
           </div>
         )}

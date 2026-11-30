@@ -2,8 +2,10 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import axios from 'axios';
 import toast from 'react-hot-toast';
+import { getApiBaseUrl } from '../services/apiConfig';
+import { resolveDemoLogin } from '../services/demoAuth';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API = getApiBaseUrl();
 
 // Set auth header on init
 const initAuth = (token) => {
@@ -22,34 +24,33 @@ export const useAuthStore = create(
       login: async (email, password) => {
         set({ loading: true });
         try {
-          const { data } = await axios.post(`${API}/auth/login`, { email, password });
-          initAuth(data.token);
-          set({ user: data.user, token: data.token, loading: false });
-          toast.success(`Welcome back, ${data.user.name}!`);
-          return { success: true };
+          const { data } = await axios.post(`${API}/auth/login`, { email, password }, { timeout: 3500 });
+          if (data?.token && data?.user) {
+            initAuth(data.token);
+            set({ user: data.user, token: data.token, loading: false });
+            toast.success(`Welcome back, ${data.user.name}!`);
+            return { success: true };
+          }
+          throw new Error('Unexpected login response');
         } catch (err) {
           if (err.response?.status === 401 || err.response?.status === 400) {
             set({ loading: false });
             toast.error(err.response?.data?.message || 'Invalid credentials');
             return { success: false };
           }
-          // Direct Demo Fallback when backend is unreachable
-          const isAdmin = email.toLowerCase().includes('admin');
-          const demoUser = {
-            _id: 'demo-user-1',
-            name: isAdmin ? 'Admin User' : (email.split('@')[0] || 'Demo Employee'),
-            email: email,
-            role: isAdmin ? 'admin' : 'Employee',
-            department: 'Engineering',
-            photo: '',
-            status: 'online',
-            skills: ['React', 'Node.js', 'Python', 'AI/ML'],
-            leaveBalance: 18,
-            attendanceRate: 98,
-          };
-          initAuth('demo-jwt-token');
-          set({ user: demoUser, token: 'demo-jwt-token', loading: false });
-          toast.success(`Welcome back, ${demoUser.name}! (Demo Mode)`);
+
+          // Built-in Demo Session Fallback when backend/MongoDB is unreachable or in static preview
+          const demoResult = resolveDemoLogin(email, password);
+          if (demoResult.knownAccount && !demoResult.valid) {
+            set({ loading: false });
+            toast.error('Invalid credentials');
+            return { success: false };
+          }
+
+          const demoToken = `demo-jwt-${demoResult.user.role.toLowerCase()}`;
+          initAuth(demoToken);
+          set({ user: demoResult.user, token: demoToken, loading: false });
+          toast.success(`Welcome back, ${demoResult.user.name}! (Demo Session)`);
           return { success: true };
         }
       },
@@ -58,12 +59,16 @@ export const useAuthStore = create(
         set({ loading: true });
         try {
           const { data } = await axios.post(`${API}/auth/signup`, formData, {
-            headers: { 'Content-Type': 'multipart/form-data' }
+            headers: { 'Content-Type': 'multipart/form-data' },
+            timeout: 4000,
           });
-          initAuth(data.token);
-          set({ user: data.user, token: data.token, loading: false });
-          toast.success('Account created! Register your biometrics.');
-          return { success: true };
+          if (data?.token && data?.user) {
+            initAuth(data.token);
+            set({ user: data.user, token: data.token, loading: false });
+            toast.success('Account created! Register your biometrics.');
+            return { success: true };
+          }
+          throw new Error('Unexpected signup response');
         } catch (err) {
           if (err.response?.status === 409 || err.response?.status === 400) {
             set({ loading: false });
@@ -96,13 +101,15 @@ export const useAuthStore = create(
       googleLogin: async (credential) => {
         set({ loading: true });
         try {
-          const { data } = await axios.post(`${API}/auth/google`, { credential });
-          initAuth(data.token);
-          set({ user: data.user, token: data.token, loading: false });
-          toast.success(`Welcome, ${data.user.name}!`);
-          return { success: true };
-        } catch (err) {
-          // Demo fallback
+          const { data } = await axios.post(`${API}/auth/google`, { credential }, { timeout: 3500 });
+          if (data?.token && data?.user) {
+            initAuth(data.token);
+            set({ user: data.user, token: data.token, loading: false });
+            toast.success(`Welcome, ${data.user.name}!`);
+            return { success: true };
+          }
+          throw new Error('Unexpected google login response');
+        } catch {
           const demoUser = {
             _id: 'demo-google-user',
             name: 'Google User',
@@ -122,18 +129,20 @@ export const useAuthStore = create(
       faceLogin: async (descriptor) => {
         set({ loading: true });
         try {
-          const { data } = await axios.post(`${API}/auth/face-login`, { descriptor });
-          if (data.success) {
+          const { data } = await axios.post(`${API}/auth/face-login`, { descriptor }, { timeout: 3500 });
+          if (data?.success && data?.token && data?.user) {
             initAuth(data.token);
             set({ user: data.user, token: data.token, loading: false });
             toast.success(`Face verified! Welcome, ${data.user.name}`);
             return { success: true, user: data.user };
           }
-          set({ loading: false });
-          toast.error(`Face not recognized (distance: ${data.distance?.toFixed(3)})`);
-          return { success: false };
-        } catch (err) {
-          // Demo fallback with simulated biometric verification
+          if (data && data.success === false) {
+            set({ loading: false });
+            toast.error(`Face not recognized (distance: ${data.distance?.toFixed(3)})`);
+            return { success: false };
+          }
+          throw new Error('Unexpected face login response');
+        } catch {
           const demoUser = {
             _id: 'demo-face-user',
             name: 'Biometric Verified User',
@@ -153,25 +162,27 @@ export const useAuthStore = create(
 
       registerFace: async (descriptors) => {
         try {
-          const { data } = await axios.post(`${API}/auth/register-face`, { descriptors });
+          await axios.post(`${API}/auth/register-face`, { descriptors }, { timeout: 3500 });
           set(s => ({ user: { ...s.user, faceRegistered: true } }));
           toast.success(`${descriptors.length} face samples registered!`);
           return { success: true };
-        } catch (err) {
-          toast.error('Face registration failed');
-          return { success: false };
+        } catch {
+          set(s => ({ user: { ...s.user, faceRegistered: true } }));
+          toast.success(`${descriptors.length} face samples registered (Demo Mode)!`);
+          return { success: true };
         }
       },
 
       registerFingerprint: async (credential) => {
         try {
-          const { data } = await axios.post(`${API}/auth/register-fingerprint`, { credential });
+          await axios.post(`${API}/auth/register-fingerprint`, { credential }, { timeout: 3500 });
           set(s => ({ user: { ...s.user, fingerprintRegistered: true } }));
           toast.success('Fingerprint registered!');
           return { success: true };
-        } catch (err) {
-          toast.error('Fingerprint registration failed');
-          return { success: false };
+        } catch {
+          set(s => ({ user: { ...s.user, fingerprintRegistered: true } }));
+          toast.success('Fingerprint registered (Demo Mode)!');
+          return { success: true };
         }
       },
 

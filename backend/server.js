@@ -55,6 +55,7 @@ app.use("/api/auth", require("./routes/auth"));
 app.use("/api/hr", require("./routes/hr"));
 app.use("/api/tickets", require("./routes/tickets"));
 app.use("/api/ai", require("./routes/ai"));
+app.use("/api/ml", require("./routes/ml"));
 app.use("/api/employees", require("./routes/employees"));
 app.use("/api/announcements", require("./routes/announcements"));
 app.use("/api/dashboard", require("./routes/dashboard"));

@@ -6,7 +6,7 @@ const features = [
   { icon: <Shield size={18} strokeWidth={1.5}/>, title: 'Biometric verification', desc: 'Face recognition and WebAuthn fingerprint authentication for workplace sign-in' },
   { icon: <Cpu size={18} strokeWidth={1.5}/>, title: 'Service desk copilot', desc: 'Natural language workplace assistant to open IT tickets, leave requests, and queries' },
   { icon: <Eye size={18} strokeWidth={1.5}/>, title: 'Wellness telemetry', desc: 'Optional camera affect inference for workplace stress and fatigue check-ins' },
-  { icon: <BarChart3 size={18} strokeWidth={1.5}/>, title: 'Predictive workforce ML', desc: 'Burnout probability scoring, ticket routing, and anomaly detection via Python API' },
+  { icon: <BarChart3 size={18} strokeWidth={1.5}/>, title: 'Integrated ML Services', desc: 'Built-in burnout advisor with what-if simulation, 5-class ticket router, and security anomaly detector' },
   { icon: <Users size={18} strokeWidth={1.5}/>, title: 'Employee directory', desc: 'Searchable organization roster indexed by department, role, and active skills' },
   { icon: <Mic size={18} strokeWidth={1.5}/>, title: 'Voice navigation', desc: 'Hands-free route switching and assistant prompts over the Web Speech API' },
 ];
@@ -76,12 +76,14 @@ export default function LandingPage() {
               padding: '14px 16px', background: '#ffffff', border: '1px solid rgba(23,23,23,0.08)',
               borderRadius: 10, fontFamily: "'JetBrains Mono', monospace", fontSize: 12.5, color: '#525252',
             }}>
-              <div style={{ marginBottom: 6, color: '#737373' }}>Demo directory accounts</div>
+              <div style={{ marginBottom: 6, color: '#737373' }}>Quick-Fill demo accounts (on Sign In)</div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 16px' }}>
-                <div>Admin: admin@nexus.ai</div>
-                <div>Pass: Admin@123</div>
                 <div>Employee: john@nexus.ai</div>
                 <div>Pass: Pass@123</div>
+                <div>HR Manager: priya@nexus.ai</div>
+                <div>Pass: Pass@123</div>
+                <div>IT Admin: admin@nexus.ai</div>
+                <div>Pass: Admin@123</div>
               </div>
             </div>
           </div>
@@ -99,7 +101,7 @@ export default function LandingPage() {
                 { label: 'Face auth latency', val: '0.78 s', note: '128-D cosine match' },
                 { label: 'Recognition match', val: '99.7%', note: 'Euclidean threshold 0.45' },
                 { label: 'Security checks', val: '5 stages', note: 'JWT + WebAuthn + Face' },
-                { label: 'Inference engine', val: 'FastAPI ML', note: 'Burnout & anomaly models' },
+                { label: 'Inference engine', val: 'Built-in ML', note: 'Burnout, triage & anomaly' },
               ].map((m, idx) => (
                 <div key={idx} style={{ background: '#f4f4f5', borderRadius: 10, padding: '14px 16px', border: '1px solid rgba(23,23,23,0.06)' }}>
                   <div style={{ fontSize: 12, color: '#737373', marginBottom: 4 }}>{m.label}</div>

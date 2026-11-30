@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { Ticket, Calendar, TrendingUp, Bell, AlertTriangle, Clock, CheckCircle, Plus, Shield } from 'lucide-react';
+import { Ticket, Calendar, TrendingUp, Bell, AlertTriangle, Clock, Plus, Cpu, BarChart3, Users } from 'lucide-react';
 import axios from 'axios';
 import { useAuthStore } from '../context/authStore';
 import Sidebar from '../components/layout/Sidebar';
 import AICopilot from '../components/ai/AICopilot';
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { getApiBaseUrl } from '../services/apiConfig';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import toast from 'react-hot-toast';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API = getApiBaseUrl();
 
 const activityData = [
   {day:'Mon',tasks:4,tickets:2},{day:'Tue',tasks:7,tickets:1},{day:'Wed',tasks:5,tickets:3},
@@ -37,9 +38,11 @@ export default function DashboardPage() {
         axios.get(`${API}/announcements`).catch(()=>({data:[]})),
         axios.get(`${API}/tickets/my`).catch(()=>({data:[]})),
       ]);
-      if (statsRes.data && !statsRes.data.message) setStats(statsRes.data);
-      setAnnouncements(annRes.data?.slice?.(0,3) || []);
-      setMyTickets(ticketsRes.data?.slice?.(0,4) || []);
+      if (statsRes.data && typeof statsRes.data === 'object' && statsRes.data.leaveBalance !== undefined) {
+        setStats(statsRes.data);
+      }
+      setAnnouncements(Array.isArray(annRes.data) ? annRes.data.slice(0, 3) : []);
+      setMyTickets(Array.isArray(ticketsRes.data) ? ticketsRes.data.slice(0, 4) : []);
     } catch {}
   };
 
@@ -88,12 +91,11 @@ export default function DashboardPage() {
 
           {/* SOS Button */}
           <motion.button
-            whileHover={{ scale:1.05 }} whileTap={{ scale:0.95 }}
+            whileHover={{ scale:1.03 }} whileTap={{ scale:0.97 }}
             onClick={triggerSOS}
             className="btn-danger"
             style={{
               display:'flex', alignItems:'center', gap:8, padding:'12px 20px',
-              animation: sosTriggered ? 'pulse 0.5s ease infinite' : 'none',
               opacity: sosTriggered ? 0.7 : 1,
             }}
           >
@@ -205,20 +207,21 @@ export default function DashboardPage() {
 
           {/* Quick Actions */}
           <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.35}} className="glass" style={{ padding:24 }}>
-            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:16 }}>QUICK ACTIONS</div>
+            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 600,marginBottom:16 }}>QUICK ACTIONS</div>
             {[
-              { label:'Apply Leave', icon:'️', path:'/hr', color:'var(--ok)' },
-              { label:'Raise IT Ticket', icon:'', path:'/it', color:'var(--warn)' },
-              { label:'View Analytics', icon:'', path:'/analytics', color:'var(--a)' },
-              { label:'Employee Directory', icon:'', path:'/directory', color:'var(--a2)' },
+              { label:'Apply Leave', icon:<Calendar size={16}/>, path:'/hr', color:'var(--ok)' },
+              { label:'Raise IT Ticket', icon:<Ticket size={16}/>, path:'/it', color:'var(--warn)' },
+              { label:'ML Services Suite', icon:<Cpu size={16}/>, path:'/ml-services', color:'var(--a2)' },
+              { label:'View Analytics', icon:<BarChart3 size={16}/>, path:'/analytics', color:'var(--a)' },
+              { label:'Employee Directory', icon:<Users size={16}/>, path:'/directory', color:'var(--a2)' },
             ].map((a,i)=>(
               <button key={i} onClick={()=>navigate(a.path)} style={{
-                width:'100%',display:'flex',alignItems:'center',gap:12,padding:'11px 14px',
-                borderRadius:10,border:`1px solid ${a.color}25`,background:`${a.color}08`,
+                width:'100%',display:'flex',alignItems:'center',gap:12,padding:'10px 14px',
+                borderRadius:10,border:'1px solid var(--b)',background:'var(--bg2)',
                 color:'var(--t)',cursor:'pointer',marginBottom:8,fontFamily:'Inter',
-                fontSize:13,fontWeight:600,transition:'all 0.2s',textAlign:'left',
+                fontSize:13,fontWeight:500,transition:'all 0.2s',textAlign:'left',
               }}>
-                <span style={{ fontSize:18 }}>{a.icon}</span> {a.label}
+                <span style={{ color:a.color, display:'inline-flex' }}>{a.icon}</span> {a.label}
               </button>
             ))}
           </motion.div>

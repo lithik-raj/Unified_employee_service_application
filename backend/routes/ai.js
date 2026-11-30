@@ -4,6 +4,7 @@ const { auth } = require('../middleware/auth');
 const Ticket = require('../models/Ticket');
 const LeaveRequest = require('../models/LeaveRequest');
 const User = require('../models/User');
+const mlEngine = require('../utils/mlEngine');
 
 // ── Intent Detection ─────────────────────────────────────────────
 function detectIntent(msg) {
@@ -124,18 +125,19 @@ Available actions you can suggest: navigate to /dashboard, /hr, /it, /analytics,
 // ── POST /api/ai/ticket-suggestion ──────────────────────────────
 router.post('/ticket-suggestion', auth, async (req, res) => {
   try {
-    const { text } = req.body;
-    const suggestions = {
-      slow: 'Try: 1) Disable startup apps in Task Manager 2) Run "cleanmgr" 3) Update drivers 4) Check for malware with Windows Defender',
-      vpn: 'Try: 1) Disconnect/reconnect VPN 2) Update VPN client 3) Check firewall settings 4) Try different VPN server',
-      password: 'For password reset: Contact IT at it-support@nexus.ai or use the self-service portal at /reset-password',
-      wifi: 'Try: 1) Forget and reconnect to network 2) Flush DNS: ipconfig /flushdns 3) Restart network adapter 4) Check IP configuration',
-      install: 'Software installation requires admin approval. Your request has been flagged for review. Standard SLA: 24 hours.',
-      email: 'Try: 1) Check Outlook connection 2) Clear email cache 3) Re-add email account 4) Check mailbox quota',
-      printer: 'Try: 1) Remove and re-add printer 2) Clear print queue 3) Update printer drivers 4) Check USB/network connection',
-    };
-    const key = Object.keys(suggestions).find(k => text.toLowerCase().includes(k));
-    res.json({ suggestion: key ? suggestions[key] : 'A specialist will analyze your issue and respond within 2 business hours. AI has classified this ticket for priority routing.' });
+    const text = String(req.body?.text || '').trim();
+    if (!text) return res.status(400).json({ message: 'Ticket text required' });
+    if (process.env.ML_SERVICE_URL) {
+      try {
+        const { data } = await axios.post(
+          `${process.env.ML_SERVICE_URL.replace(/\/+$/, '')}/classify-ticket`,
+          { text },
+          { timeout: 2500 }
+        );
+        return res.json(data);
+      } catch {}
+    }
+    return res.json(mlEngine.classifyTicket(text));
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -162,19 +164,29 @@ router.post('/search', auth, async (req, res) => {
 // ── GET /api/ai/burnout-prediction ──────────────────────────────
 router.get('/burnout-prediction', auth, async (req, res) => {
   try {
-    // Try ML service
+    let user = null;
     try {
-      const { data } = await axios.post(`${process.env.ML_SERVICE_URL}/predict-burnout`,
-        { userId: req.userId }, { timeout: 3000 });
-      return res.json(data);
+      user = await User.findById(req.userId).select('workHoursThisWeek burnoutRisk department attendanceRate leaveBalance');
     } catch {}
-    // Fallback demo
-    const user = await User.findById(req.userId).select('workHoursThisWeek burnoutRisk department');
-    res.json({
-      risk: user?.burnoutRisk || Math.floor(Math.random() * 60) + 20,
-      factors: { workHours: user?.workHoursThisWeek || 44, meetings: 12, leaveUsage: 2, tickets: 5 },
-      recommendation: 'Consider taking a short break. Your meeting load is higher than average this week.'
-    });
+    const payload = {
+      userId: req.userId,
+      work_hours: user?.workHoursThisWeek || 45,
+      meeting_hours: 12,
+      leave_days_used: Math.max(0, 20 - (user?.leaveBalance ?? 18)),
+      tickets_raised: 5,
+      attendance_rate: user?.attendanceRate || 94,
+    };
+    if (process.env.ML_SERVICE_URL) {
+      try {
+        const { data } = await axios.post(
+          `${process.env.ML_SERVICE_URL.replace(/\/+$/, '')}/predict-burnout`,
+          payload,
+          { timeout: 2500 }
+        );
+        return res.json(data);
+      } catch {}
+    }
+    return res.json(mlEngine.predictBurnout(payload));
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

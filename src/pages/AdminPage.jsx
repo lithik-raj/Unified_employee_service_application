@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Users, Ticket, BarChart3, Shield, AlertTriangle, CheckCircle } from 'lucide-react';
 import Sidebar from '../components/layout/Sidebar';
 
 export default function AdminPage() {
+  const navigate = useNavigate();
   const [tab, setTab] = useState('overview');
   const securityLogs = [
     { type:'warning', msg:'Multiple failed login attempts — ip: 192.168.1.45', time:'2 mins ago' },
@@ -20,12 +22,12 @@ export default function AdminPage() {
           <div style={{ fontSize:13,color:'var(--t3)',fontFamily:'Inter' }}>System management · Security monitoring · User administration</div>
         </div>
 
-        <div style={{ display:'flex',gap:8,marginBottom:24,background:'var(--bg2)',padding:5,borderRadius:12,width:'fit-content' }}>
+        <div style={{ display:'flex',gap:8,marginBottom:24,background:'var(--bg2)',padding:5,borderRadius:12,width:'fit-content',border:'1px solid var(--b)' }}>
           {['overview','users','security','system'].map(t=>(
             <button key={t} onClick={()=>setTab(t)} style={{
               padding:'8px 20px',borderRadius:9,border:'none',cursor:'pointer',
-              background:tab===t?'linear-gradient(135deg,var(--a),var(--a2))':'transparent',
-              color:tab===t?'var(--bg)':'var(--t3)',fontFamily:'Inter',fontSize:13,fontWeight:600,textTransform:'capitalize',
+              background:tab===t?'var(--a)':'transparent',
+              color:tab===t?'var(--bg)':'var(--t3)',fontFamily:'Inter',fontSize:13,fontWeight:500,textTransform:'capitalize',
             }}>{t}</button>
           ))}
         </div>
@@ -90,7 +92,12 @@ export default function AdminPage() {
 
         {tab==='security' && (
           <motion.div initial={{opacity:0}} animate={{opacity:1}} className="glass" style={{ padding:24 }}>
-            <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 500,marginBottom:20 }}>ANOMALY DETECTION — ISOLATION FOREST MODEL</div>
+            <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:12,marginBottom:20 }}>
+              <div style={{ fontFamily:'Inter',fontSize:12,fontWeight: 600 }}>ANOMALY DETECTION — ISOLATION FOREST MODEL</div>
+              <button type="button" className="btn-primary" style={{ fontSize:12,padding:'7px 14px' }} onClick={()=>navigate('/ml-services?tab=anomaly')}>
+                Run Live Anomaly Audit →
+              </button>
+            </div>
             <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:16 }}>
               {[
                 { label:'Failed Logins (24h)', value:'47', risk:'Medium', color:'var(--warn)' },

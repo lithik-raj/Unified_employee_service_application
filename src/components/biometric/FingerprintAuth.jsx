@@ -113,31 +113,24 @@ export default function FingerprintAuth({ mode = 'register', userId, onSuccess, 
     onSuccess?.({ id: 'demo-fingerprint-credential', type: 'public-key' });
   };
 
-  const pulseColor = status === 'done' ? '#00ff88' : status === 'error' ? '#ff4466' : status === 'scanning' ? '#2563eb' : '#666';
+  const pulseColor = status === 'done' ? 'var(--ok, #16a34a)' : status === 'error' ? 'var(--danger, #dc2626)' : status === 'scanning' ? 'var(--a2, #2563eb)' : 'var(--t3, #666)';
 
   return (
     <div style={{ textAlign:'center', padding:'20px 0' }}>
       <motion.div
-        animate={{ scale: status === 'scanning' ? [1, 1.05, 1] : 1 }}
+        animate={{ scale: status === 'scanning' ? [1, 1.04, 1] : 1 }}
         transition={{ repeat: status === 'scanning' ? Infinity : 0, duration: 1.2 }}
         style={{
-          width: 120, height: 120, margin: '0 auto 20px',
-          borderRadius: '50%', border: `3px solid ${pulseColor}`,
+          width: 112, height: 112, margin: '0 auto 20px',
+          borderRadius: '50%', border: `2px solid ${pulseColor}`,
           display:'flex', alignItems:'center', justifyContent:'center',
           background:'var(--card)', cursor:'pointer',
-          boxShadow: `0 0 30px ${pulseColor}44`,
-          transition: 'all 0.3s',
+          boxShadow: '0 4px 14px rgba(0, 0, 0, 0.08)',
+          transition: 'all 0.2s',
           position: 'relative', overflow: 'hidden'
         }}
         onClick={mode === 'register' ? registerFingerprint : verifyFingerprint}
       >
-        {status === 'scanning' && (
-          <div style={{
-            position:'absolute', inset:0, borderRadius:'50%',
-            background:`radial-gradient(circle, ${pulseColor}22, transparent 70%)`,
-            animation:'ripple 1.5s ease infinite'
-          }}/>
-        )}
         {status === 'done' ? <CheckCircle size={48} color="var(--ok)"/> :
          status === 'error' ? <XCircle size={48} color="var(--danger)"/> :
          status === 'scanning' ? <Loader size={48} color="var(--a)" style={{ animation:'spin 1s linear infinite' }}/> :

@@ -9,6 +9,7 @@ const COMMANDS = [
   { patterns: ['open dashboard', 'go to dashboard', 'home'], action: (nav) => nav('/dashboard'), response: 'Opening dashboard...' },
   { patterns: ['open hr', 'hr portal', 'leave'], action: (nav) => nav('/hr'), response: 'Opening HR portal...' },
   { patterns: ['open it', 'helpdesk', 'raise ticket', 'create ticket'], action: (nav) => nav('/it'), response: 'Opening IT Helpdesk...' },
+  { patterns: ['ml services', 'ml studio', 'burnout', 'anomaly', 'ticket classifier'], action: (nav) => nav('/ml-services'), response: 'Opening ML Services Suite...' },
   { patterns: ['analytics', 'reports', 'statistics'], action: (nav) => nav('/analytics'), response: 'Opening Analytics...' },
   { patterns: ['directory', 'employees', 'find employee'], action: (nav) => nav('/directory'), response: 'Opening Employee Directory...' },
   { patterns: ['profile', 'my profile', 'account'], action: (nav) => nav('/profile'), response: 'Opening your profile...' },
@@ -84,14 +85,12 @@ export default function VoiceAssistant() {
   return (
     <div style={{ position:'relative' }}>
       <button onClick={toggleListening} title="Voice Command" style={{
-        background: listening ? 'linear-gradient(135deg, var(--a), var(--a2))' : 'var(--card)',
+        background: listening ? 'var(--a)' : 'var(--card)',
         border: `1px solid ${listening ? 'var(--a)' : 'var(--b)'}`,
         color: listening ? 'var(--bg)' : 'var(--t2)',
         padding:'7px 10px', borderRadius:8, cursor:'pointer',
         display:'flex', alignItems:'center', gap:6, fontSize:12,
         fontFamily:'Inter', fontWeight:600,
-        boxShadow: listening ? 'var(--glow)' : 'none',
-        animation: listening ? 'pulse 1.5s ease infinite' : 'none',
         transition: 'all 0.2s',
       }}>
         {processing ? <Loader size={14} style={{ animation:'spin 1s linear infinite' }}/> :

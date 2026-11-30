@@ -1,11 +1,13 @@
 const router = require('express').Router();
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 const { OAuth2Client } = require('google-auth-library');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const User = require('../models/User');
 const { auth } = require('../middleware/auth');
+const { authenticateDemoUser } = require('../utils/demoUsers');
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -48,6 +50,17 @@ router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
     if (!email || !password) return res.status(400).json({ message: 'Email and password required' });
+
+    if (mongoose.connection.readyState !== 1) {
+      const demo = authenticateDemoUser(email, password);
+      if (demo.found) {
+        if (!demo.authenticated) return res.status(401).json({ message: 'Invalid credentials' });
+        const token = signToken(demo.user._id);
+        return res.json({ token, user: demo.user, source: 'demo-mode' });
+      }
+      return res.status(503).json({ message: 'Database unavailable in demo mode', fallback: true });
+    }
+
     const user = await User.findOne({ email: email.toLowerCase() });
     if (!user || !(await user.comparePassword(password))) {
       return res.status(401).json({ message: 'Invalid credentials' });

@@ -13,6 +13,7 @@ import ITHelpdeskPage from './pages/ITHelpdeskPage';
 import AdminPage from './pages/AdminPage';
 import EmployeeDirectoryPage from './pages/EmployeeDirectoryPage';
 import AnalyticsPage from './pages/AnalyticsPage';
+import MLServicesPage from './pages/MLServicesPage';
 import ProfilePage from './pages/ProfilePage';
 
 import { useAuthStore } from './context/authStore';
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/it" element={<ProtectedRoute><ITHelpdeskPage /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute adminOnly><AdminPage /></ProtectedRoute>} />
           <Route path="/directory" element={<ProtectedRoute><EmployeeDirectoryPage /></ProtectedRoute>} />
+          <Route path="/ml-services" element={<ProtectedRoute><MLServicesPage /></ProtectedRoute>} />
           <Route path="/analytics" element={<ProtectedRoute><AnalyticsPage /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />

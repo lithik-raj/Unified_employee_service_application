@@ -3,21 +3,22 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard, Users, Ticket, BarChart3, UserCircle,
-  LogOut, Settings, ChevronLeft, ChevronRight, Heart,
-  Shield, Briefcase, Menu, X, Bell
+  LogOut, ChevronLeft, ChevronRight,
+  Shield, Briefcase, Bell, Cpu
 } from 'lucide-react';
 import { useAuthStore } from '../../context/authStore';
-import { useThemeStore, THEMES } from '../../context/themeStore';
+import { useThemeStore } from '../../context/themeStore';
 import ThemeSwitcher from '../common/ThemeSwitcher';
 import VoiceAssistant from '../ai/VoiceAssistant';
 
 const navItems = [
-  { path: '/dashboard',  icon: <LayoutDashboard size={18}/>, label: 'Dashboard' },
-  { path: '/directory',  icon: <Users size={18}/>,           label: 'Directory' },
-  { path: '/hr',         icon: <Briefcase size={18}/>,       label: 'HR Portal' },
-  { path: '/it',         icon: <Ticket size={18}/>,          label: 'IT Helpdesk' },
-  { path: '/analytics',  icon: <BarChart3 size={18}/>,       label: 'Analytics' },
-  { path: '/profile',    icon: <UserCircle size={18}/>,      label: 'Profile' },
+  { path: '/dashboard',   icon: <LayoutDashboard size={18}/>, label: 'Dashboard' },
+  { path: '/directory',   icon: <Users size={18}/>,           label: 'Directory' },
+  { path: '/hr',          icon: <Briefcase size={18}/>,       label: 'HR Portal' },
+  { path: '/it',          icon: <Ticket size={18}/>,          label: 'IT Helpdesk' },
+  { path: '/ml-services', icon: <Cpu size={18}/>,             label: 'ML Services' },
+  { path: '/analytics',   icon: <BarChart3 size={18}/>,       label: 'Analytics' },
+  { path: '/profile',     icon: <UserCircle size={18}/>,      label: 'Profile' },
 ];
 const adminItems = [
   { path: '/admin', icon: <Shield size={18}/>, label: 'Admin Panel' },
@@ -175,8 +176,8 @@ export default function Sidebar({ children }) {
           display:'flex', alignItems:'center', justifyContent:'space-between',
           padding:'0 24px',  position:'sticky', top:0, zIndex:50
         }}>
-          <div style={{ fontFamily:'Inter', fontSize:13, color:'var(--t2)', letterSpacing:'0.08em' }}>
-            {navItems.find(n=>n.path===location.pathname)?.label || 'NEXUS AI'}
+          <div style={{ fontFamily:'Inter', fontSize:13, color:'var(--t2)', letterSpacing:'0.04em', fontWeight: 500 }}>
+            {[...navItems, ...adminItems].find(n=>n.path===location.pathname)?.label || 'NEXUS AI'}
           </div>
           <div style={{ display:'flex', alignItems:'center', gap:12 }}>
             <VoiceAssistant />
@@ -185,7 +186,7 @@ export default function Sidebar({ children }) {
             </button>
             <div style={{
               width:32, height:32, borderRadius:'50%',
-              background:'linear-gradient(135deg, var(--a), var(--a2))',
+              background:'var(--a)',
               display:'flex', alignItems:'center', justifyContent:'center',
               fontSize:13, fontWeight: 500, color:'var(--bg)', cursor:'pointer'
             }} onClick={()=>navigate('/profile')}>

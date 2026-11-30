@@ -46,11 +46,8 @@ export default function SignupPage() {
 
   return (
     <div style={{ minHeight:'100vh', background:'var(--bg)', display:'flex', alignItems:'center', justifyContent:'center', padding:20 }}>
-      <div style={{ position:'fixed',inset:0,background:'radial-gradient(ellipse at 30% 50%, rgba(0,255,200,0.06) 0%, transparent 60%)',pointerEvents:'none' }}/>
-
-      <motion.div initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} className="glass"
+      <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} className="glass"
         style={{ width:'100%', maxWidth:500, padding:'36px', position:'relative', overflow:'hidden' }}>
-        <div style={{ position:'absolute',left:0,right:0,height:1,background:'linear-gradient(90deg,transparent,var(--a),transparent)',animation:'scanLine 4s linear infinite',opacity:0.4 }}/>
 
         {/* Header */}
         <div style={{ textAlign:'center', marginBottom:28 }}>
@@ -100,14 +97,14 @@ export default function SignupPage() {
                 </div>
                 <div>
                   <label>Department</label>
-                  <select value={form.department} onChange={e=>set('department',e.target.value)} style={{ background:'var(--bg2)', color:'var(--t)', colorScheme:'dark' }}>
-                    {DEPARTMENTS.map(d=><option key={d} value={d} style={{ background:'#050d1a', color:'#e8fff8' }}>{d}</option>)}
+                  <select value={form.department} onChange={e=>set('department',e.target.value)}>
+                    {DEPARTMENTS.map(d=><option key={d} value={d}>{d}</option>)}
                   </select>
                 </div>
                 <div>
                   <label>Role</label>
-                  <select value={form.role} onChange={e=>set('role',e.target.value)} style={{ background:'var(--bg2)', color:'var(--t)', colorScheme:'dark' }}>
-                    {ROLES.map(r=><option key={r} value={r} style={{ background:'#050d1a', color:'#e8fff8' }}>{r}</option>)}
+                  <select value={form.role} onChange={e=>set('role',e.target.value)}>
+                    {ROLES.map(r=><option key={r} value={r}>{r}</option>)}
                   </select>
                 </div>
                 <div>
@@ -169,9 +166,9 @@ export default function SignupPage() {
           {/* STEP 3 — Done */}
           {step === 3 && (
             <motion.div key="s3" initial={{opacity:0,scale:0.95}} animate={{opacity:1,scale:1}} style={{ textAlign:'center',padding:'20px 0' }}>
-              <motion.div animate={{ scale:[1,1.1,1] }} transition={{ duration:0.6 }}
-                style={{ width:80,height:80,borderRadius:'50%',background:'rgba(0,255,136,0.15)',border:'2px solid var(--ok)',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 20px',boxShadow:'0 0 30px rgba(0,255,136,0.3)' }}>
-                <Check size={36} color="var(--ok)"/>
+              <motion.div animate={{ scale:[1,1.06,1] }} transition={{ duration:0.5 }}
+                style={{ width:72,height:72,borderRadius:'50%',background:'rgba(22,163,74,0.12)',border:'2px solid var(--ok)',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 20px' }}>
+                <Check size={32} color="var(--ok)"/>
               </motion.div>
               <div style={{ fontFamily:'Inter',fontSize:16,fontWeight: 500,color:'var(--ok)',marginBottom:10 }}>IDENTITY REGISTERED</div>
               <div style={{ fontFamily:'Inter',fontSize:13,color:'var(--t2)',marginBottom:6 }}>
